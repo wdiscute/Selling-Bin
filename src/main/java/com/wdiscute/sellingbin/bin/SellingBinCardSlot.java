@@ -26,7 +26,7 @@ public class SellingBinCardSlot extends Slot
     public void setChanged()
     {
         super.setChanged();
-        menu.be.forceUpdate();
+        menu.be.update();
     }
 
     @Override

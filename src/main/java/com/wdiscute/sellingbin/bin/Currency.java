@@ -1,6 +1,8 @@
 package com.wdiscute.sellingbin.bin;
 
 import com.wdiscute.sellingbin.SBConfig;
+import com.wdiscute.sellingbin.SellingBinApi;
+import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,18 +51,38 @@ public record Currency(Item item, int value)
     public static int calculateValueFromSingleStack(ItemStack is, BlockEntity blockEntity, @Nullable Player player)
     {
         SBDataMaps.ItemValue itemValue = SBDataMaps.getOrDefault(is, SBDataMaps.SELLING_BIN_VALUE, SBDataMaps.ItemValue.EMPTY);
+        List<AbstractProcessor> processors = getProcessors(is, blockEntity, player);
 
         //if one of the processors returns false on canSell()
-        if(itemValue.processors().stream().anyMatch(o -> !o.canSell(is, blockEntity, player))) return 0;
+        if(processors.stream().anyMatch(o -> !o.canSell(is, blockEntity, player))) return 0;
 
         //calculate value
         int value = itemValue.baseValue();
-        for (var p : itemValue.processors())
+        for (var p : processors)
         {
             value += p.addValue(itemValue.baseValue(), value, is, blockEntity, player);
         }
 
         return (int) (value * SBConfig.SELLING_BIN_MULTIPLIER.get());
+    }
+
+    //item processors plus the bin owner's, or the player's when there's no bin
+    public static List<AbstractProcessor> getProcessors(ItemStack is, @Nullable BlockEntity blockEntity, @Nullable Player player)
+    {
+        List<AbstractProcessor> processors = new ArrayList<>(SBDataMaps.getOrDefault(is, SBDataMaps.SELLING_BIN_VALUE, SBDataMaps.ItemValue.EMPTY).processors());
+
+        if (blockEntity instanceof SellingBinBlockEntity sbbe)
+            processors.addAll(sbbe.ownerProcessors);
+        else if (player != null)
+            processors.addAll(SellingBinApi.getProcessors(player));
+
+        return processors;
+    }
+
+    //if the item has a value
+    public static boolean canPlaceInBin(ItemStack is, @Nullable BlockEntity blockEntity)
+    {
+        return calculateValueFromSingleStack(is, blockEntity) > 0;
     }
 
     public static int calculateValueFromSingleStack(ItemStack is, BlockEntity blockEntity)
@@ -78,45 +100,35 @@ public record Currency(Item item, int value)
         return calculateValueFromSingleStack(is, null, null);
     }
 
-    //returns formatted string of highest possible currency for the value
-    public static String getStringFromValue(int value)
+    //highest currency the value can pay for, or the lowest if it can't pay for any
+    public static Currency getHighestCurrency(int value)
     {
-        List<Currency> currencies = Currency.getCurrencies().reversed();
+        List<Currency> currencies = getCurrencies();
+        for (Currency c : currencies.reversed())
+            if (value >= c.value()) return c;
 
-        boolean found = false;
+        return currencies.getFirst();
+    }
 
-        String s = "";
+    //currency to show the value in on tooltips
+    public static Currency getTooltipCurrency(int value)
+    {
+        if (SBConfig.PRICE_CURRENCY.get() == SBConfig.PriceCurrency.LOWEST)
+            return getCurrencies().getFirst();
 
-        for (Currency c : currencies)
-        {
-            if (value > c.value())
-            {
-                float numOfCurrency = (float) value / c.value();
+        //specific currency, if it's registered as one
+        if (SBConfig.PRICE_CURRENCY.get() == SBConfig.PriceCurrency.SPECIFIC)
+            for (Currency c : getCurrencies())
+                if (BuiltInRegistries.ITEM.getKey(c.item()).toString().equals(SBConfig.SPECIFIC_CURRENCY.get()))
+                    return c;
 
-                DecimalFormat df = new DecimalFormat("#.##");
+        return getHighestCurrency(value);
+    }
 
-                if (numOfCurrency == 1)
-                    s = s + df.format(numOfCurrency) + " " + c.item().getDescription().getString(100);
-                else
-                    s = s + df.format(numOfCurrency) + " " + getPluralTranslation(c.item()).getString(100);
-
-                found = true;
-                break;
-            }
-        }
-
-        if (!found)
-        {
-            float numOfCurrency = (float) value / currencies.getLast().value();
-            DecimalFormat df = new DecimalFormat("#.##");
-
-            if (numOfCurrency == 1)
-                s = s + df.format(numOfCurrency) + " " + currencies.getLast().item().getDescription().getString(100);
-            else
-                s = s + df.format(numOfCurrency) + " " + getPluralTranslation(currencies.getLast().item()).getString(100);
-        }
-
-        return s;
+    //how many of the currency the value is worth, up to 2 decimals
+    public static String getAmountString(int value, Currency currency)
+    {
+        return new DecimalFormat("#.##").format((float) value / currency.value());
     }
 
     public static List<Component> getListOfCurrenciesFromValue(List<Currency> currencies, int progressAvailable, boolean addCurrenciesText)

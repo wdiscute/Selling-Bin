@@ -47,6 +47,12 @@ repositories
                 url = 'https://nikdo53.github.io'
             }
 
+            //Kaupen
+            maven {
+                name = "Kaupenjoe"
+                url = "https://maven.kaupenjoe.net/releases"
+            }
+
             repositories {
                 exclusiveContent {
                     forRepository {
@@ -66,7 +72,7 @@ dependencies {
     jarJar(implementation("net.nikdo53:tiny-multiblock-lib-neoforge-1.21.1:${tiny_multiblock_lib_version}"))
 
     //wdutils
-    jarJar(implementation("com.wdiscute:wdUtils:1.8-NEOFORGE-1.21.1"))
+    jarJar(implementation("com.wdiscute:wdUtils:3.0-NEOFORGE-1.21.1"))
 
     //fancy tab sections
     jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-1.21.1"))

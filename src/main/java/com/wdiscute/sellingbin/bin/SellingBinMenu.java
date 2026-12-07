@@ -1,5 +1,6 @@
 package com.wdiscute.sellingbin.bin;
 
+import com.wdiscute.sellingbin.SBConfig;
 import com.wdiscute.sellingbin.registry.SBMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -7,6 +8,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,16 +30,21 @@ public class SellingBinMenu extends AbstractContainerMenu
     @Override
     public boolean clickMenuButton(Player player, int id)
     {
+        //sell buttons and insta sell are disabled when selling once a day
+        if (SBConfig.SELL_ONCE_A_DAY.get() && (id == 67 || id == 68 || id == 69)) return false;
+
         //sell
         if (id == 67)
         {
             be.sell(false);
+            return true;
         }
 
-        //sell all
+        //sell all, including storage
         if (id == 68)
         {
-            be.sell(true);
+            be.sellStorage();
+            return true;
         }
 
         //toggle insta sell
@@ -45,13 +52,14 @@ public class SellingBinMenu extends AbstractContainerMenu
         {
             be.instaSell = !be.instaSell;
             be.updateToClient();
+            return true;
         }
 
         //cycle currency
         if (id == 70)
         {
             be.cycleCurrency();
-            be.updateToClient();
+            return true;
         }
 
         //toggle sound
@@ -59,6 +67,7 @@ public class SellingBinMenu extends AbstractContainerMenu
         {
             be.toggleSound();
             be.updateToClient();
+            return true;
         }
 
         return super.clickMenuButton(player, id);
@@ -115,9 +124,15 @@ public class SellingBinMenu extends AbstractContainerMenu
                     return ItemStack.EMPTY;
                 }
             }
-            else if (!this.moveItemStackTo(itemstack1, 0, this.container.getContainerSize() - 1, false))
+            else
             {
-                return ItemStack.EMPTY;
+                //store the item in the sell slot first
+                if (container instanceof SellingBinBlockEntity sbbe && slots.get(ITEM_SLOT).mayPlace(itemstack1))
+                    sbbe.storeIfBlocking(itemstack1);
+
+                //player inventory to the item slot, or the card slot
+                if (!this.moveItemStackTo(itemstack1, ITEM_SLOT, ITEM_SLOT + 1, false) && !this.moveItemStackTo(itemstack1, CARD_SLOT, CARD_SLOT + 1, false))
+                    return ItemStack.EMPTY;
             }
 
             if (itemstack1.isEmpty())
@@ -128,6 +143,21 @@ public class SellingBinMenu extends AbstractContainerMenu
 
         be.update();
         return itemstack;
+    }
+
+    @Override
+    public void clicked(int slotId, int button, ClickType clickType, Player player)
+    {
+        //stores the item in the sell slot when placing a different one
+        if (slotId == ITEM_SLOT && clickType == ClickType.PICKUP && container instanceof SellingBinBlockEntity sbbe && !getCarried().isEmpty() && slots.get(ITEM_SLOT).mayPlace(getCarried()))
+        {
+            sbbe.storeIfBlocking(getCarried());
+
+            //storage full, don't swap
+            if (sbbe.isBlocking(getCarried())) return;
+        }
+
+        super.clicked(slotId, button, clickType, player);
     }
 
     @Override

@@ -42,5 +42,8 @@ public class SBDataGenerators
         BlockTagsProvider btp = new DGSBBlocksTagsProvider(output, lookupProvider, event.getExistingFileHelper());
         gen.addProvider(event.includeServer(), btp);
 
+        //advancements
+        gen.addProvider(event.includeServer(), new DGSBAdvancementProvider(output, lookupProvider, event.getExistingFileHelper()));
+
     }
 }

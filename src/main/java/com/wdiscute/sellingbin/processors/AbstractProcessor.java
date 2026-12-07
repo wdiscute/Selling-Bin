@@ -1,6 +1,5 @@
 package com.wdiscute.sellingbin.processors;
 
-import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
