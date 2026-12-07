@@ -21,6 +21,11 @@ public class SBConfig
             .translation("selling_bin.configuration.show_stack_price")
             .defineEnum("show_stack_price", ShowMode.HOLDING_SHIFT);
 
+    public static final ModConfigSpec.BooleanValue ONLY_STACK_PRICE = BUILDER_CLIENT
+            .comment("Shows only the price of the whole stack when the stack price is shown")
+            .translation("selling_bin.configuration.only_stack_price")
+            .define("only_stack_price", false);
+
     public static final ModConfigSpec.EnumValue<PriceCurrency> PRICE_CURRENCY = BUILDER_CLIENT
             .comment("Which currency prices are shown in, SPLIT shows whole amounts of each currency, like 1 emerald block and 4 emeralds, VALUE shows the flat value with no currency")
             .translation("selling_bin.configuration.price_currency")

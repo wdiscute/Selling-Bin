@@ -9,6 +9,7 @@
 
   "selling_bin.configuration.show_price" : "Show Price",
   "selling_bin.configuration.show_stack_price" : "Show Stack Price",
+  "selling_bin.configuration.only_stack_price" : "Only Stack Price",
   "selling_bin.configuration.price_currency" : "Price Currency",
   "selling_bin.configuration.specific_currency" : "Specific Currency",
   "selling_bin.configuration.show_currency_names" : "Show Currency Names",
