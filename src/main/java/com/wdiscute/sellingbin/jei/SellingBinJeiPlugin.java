@@ -104,6 +104,11 @@ public class SellingBinJeiPlugin implements IModPlugin
     {
         registration.addRecipeCatalyst(SBBlocks.SELLING_BIN, SellingBinSellingJeiRecipe.Recipe.TYPE);
         registration.addRecipeCatalyst(SBBlocks.SELLING_BIN, SellingBinCurrencyJeiRecipe.Recipe.TYPE);
+
+        //currencies open the currencies tab
+        for (ItemStack stack : currencies)
+            if (!stack.isEmpty())
+                registration.addRecipeCatalyst(stack, SellingBinCurrencyJeiRecipe.Recipe.TYPE);
     }
 
     @Override
