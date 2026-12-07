@@ -129,7 +129,7 @@ public class SBevents
         );
 
         event.addPackFinders(
-                SellingBin.rl("built_in_datapacks/selling_bin_hearth_and_harvest_compat"),
+                SellingBin.rl("built_in_datapacks/hearth_and_harvest_compat"),
                 PackType.SERVER_DATA,
                 Component.literal("Selling Bin - Hearth and Harvest"),
                 packSource,
@@ -138,7 +138,7 @@ public class SBevents
         );
 
         event.addPackFinders(
-                SellingBin.rl("built_in_datapacks/selling_bin_overgeared_compat"),
+                SellingBin.rl("built_in_datapacks/overgeared_compat"),
                 PackType.SERVER_DATA,
                 Component.literal("Selling Bin - Overgeared"),
                 packSource,
