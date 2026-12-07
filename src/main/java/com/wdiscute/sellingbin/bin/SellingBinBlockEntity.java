@@ -3,6 +3,7 @@ package com.wdiscute.sellingbin.bin;
 import com.wdiscute.sellingbin.SBConfig;
 import com.wdiscute.sellingbin.SellingBinApi;
 import com.wdiscute.sellingbin.compat.NumismaticsCompat;
+import com.wdiscute.sellingbin.event.SellingBinSellEvent;
 import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.registry.SBBlockEntities;
 import com.wdiscute.sellingbin.registry.SBCriterionTriggers;
@@ -37,6 +38,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
 import net.nikdo53.tinymultiblocklib.blockentities.AbstractMultiBlockEntity;
 
 import javax.annotation.Nullable;
@@ -190,22 +192,23 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         ItemStack soldStack = getItem(SellingBinMenu.ITEM_SLOT).copyWithCount(1);
 
         boolean sold = false;
+        int amountSold = 0;
 
         while (getItem(SellingBinMenu.ITEM_SLOT).getCount() > 0)
         {
             processors.forEach(o -> o.onSellStart(getItem(SellingBinMenu.ITEM_SLOT)));
-            storedValue += value;
             boolean shrink = processors.stream().noneMatch(o -> o.shouldCancelShrink(getItem(SellingBinMenu.ITEM_SLOT)));
             if (shrink)
                 getItem(SellingBinMenu.ITEM_SLOT).shrink(1);
 
             sold = true;
+            amountSold++;
             processors.forEach(o -> o.onSellComplete(getItem(SellingBinMenu.ITEM_SLOT)));
 
             //sell only once when the item wasn't shrunk
             if (!all || !shrink)
             {
-                triggerItemSoldCriterion(soldStack);
+                onSold(soldStack, amountSold, value * amountSold);
                 retrieveFromStorage();
                 update();
                 if (!level.isClientSide && sound)
@@ -216,7 +219,7 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
         if (sold)
         {
-            triggerItemSoldCriterion(soldStack);
+            onSold(soldStack, amountSold, value * amountSold);
             if (!level.isClientSide && sound)
                 level.playSound(null, getBlockPos(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.2f, 1.3f);
         }
@@ -224,14 +227,21 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         update();
     }
 
-    //award item sold criterion to the owner
-    private void triggerItemSoldCriterion(ItemStack stack)
+    //award item sold criterion to the owner, post the sell event and store its price
+    private void onSold(ItemStack stack, int amount, int price)
     {
-        if (owner == null || !(level instanceof ServerLevel serverLevel)) return;
+        if (!(level instanceof ServerLevel serverLevel))
+        {
+            storedValue += price;
+            return;
+        }
 
-        ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(owner);
+        ServerPlayer player = owner == null ? null : serverLevel.getServer().getPlayerList().getPlayer(owner);
         if (player != null)
             SBCriterionTriggers.ITEM_SOLD.get().trigger(player, stack);
+
+        SellingBinSellEvent event = NeoForge.EVENT_BUS.post(new SellingBinSellEvent(player, stack, amount, price, this));
+        storedValue += event.getPrice();
     }
 
     public int getProgressAvailable()
