@@ -100,6 +100,14 @@ dependencies {
     compileOnly "maven.modrinth:lets-do-brewery-farmcharm-compat:vzXZ4Pak"
     //runtimeOnly "maven.modrinth:lets-do-brewery-farmcharm-compat:vzXZ4Pak"
 
+    //hearth and harvest
+    compileOnly "maven.modrinth:hearth-and-harvest:hOEbGYD8"
+    //runtimeOnly "maven.modrinth:hearth-and-harvest:hOEbGYD8"
+
+    //overgeared
+    compileOnly "maven.modrinth:overgeared:IxlGo0Hs"
+    //runtimeOnly "maven.modrinth:overgeared:IxlGo0Hs"
+
     //Let's Do Farm & Charm
     //compileOnly "maven.modrinth:lets-do-farm-charm:muipCbfC"
     //runtimeOnly "maven.modrinth:lets-do-farm-charm:muipCbfC"

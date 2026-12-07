@@ -1,0 +1,1072 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "overgeared"
+    }
+  ],
+  "values": {
+    "minecraft:stone_sword": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:stone_axe": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:stone_pickaxe": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:stone_shovel": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:stone_hoe": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_sword": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_axe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_pickaxe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_shovel": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_hoe": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_helmet": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_chestplate": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_leggings": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:copper_boots": {
+      "base_value": 100,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_sword": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_axe": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_pickaxe": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_shovel": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_hoe": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_helmet": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_chestplate": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_leggings": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:iron_boots": {
+      "base_value": 175,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_sword": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_axe": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_pickaxe": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_shovel": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_hoe": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_helmet": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_chestplate": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_leggings": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:golden_boots": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_sword": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_axe": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_pickaxe": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_shovel": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_hoe": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_helmet": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_chestplate": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_leggings": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "overgeared:steel_boots": {
+      "base_value": 300,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_sword": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_axe": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_pickaxe": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_shovel": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_hoe": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_helmet": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_chestplate": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_leggings": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:diamond_boots": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_sword": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_axe": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_pickaxe": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_shovel": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_hoe": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_helmet": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_chestplate": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_leggings": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    },
+    "minecraft:netherite_boots": {
+      "base_value": 800,
+      "processors": [
+        {
+          "type": "selling_bin:durability_processor"
+        },
+        {
+          "type": "selling_bin:forging_quality_processor",
+          "quality_multipliers": {
+            "poor": 0.75,
+            "well": 1.0,
+            "expert": 1.4,
+            "perfect": 2.0,
+            "master": 3.0
+          }
+        }
+      ]
+    }
+  }
+}

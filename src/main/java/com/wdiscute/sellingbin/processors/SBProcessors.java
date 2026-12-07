@@ -20,6 +20,8 @@ public class SBProcessors
     public static DeferredHolder<AbstractProcessor, AbstractProcessor> QUALITY_FOODS_PROCESSOR;
     public static DeferredHolder<AbstractProcessor, AbstractProcessor> WINE_AGE_PROCESSOR;
     public static DeferredHolder<AbstractProcessor, AbstractProcessor> BEER_QUALITY_PROCESSOR;
+    public static DeferredHolder<AbstractProcessor, AbstractProcessor> VINTAGE_PROCESSOR;
+    public static DeferredHolder<AbstractProcessor, AbstractProcessor> FORGING_QUALITY_PROCESSOR;
 
     public static void registerOptionals()
     {
@@ -31,6 +33,12 @@ public class SBProcessors
 
         if (ModList.get().isLoaded("brewery"))
             BEER_QUALITY_PROCESSOR = register("beer_quality_processor", BeerQualityProcessor::new);
+
+        if (ModList.get().isLoaded("hearthandharvest"))
+            VINTAGE_PROCESSOR = register("vintage_processor", VintageProcessor::new);
+
+        if (ModList.get().isLoaded("overgeared"))
+            FORGING_QUALITY_PROCESSOR = register("forging_quality_processor", ForgingQualityProcessor::new);
     }
 
     public static DeferredHolder<AbstractProcessor, AbstractProcessor> register(String name, Supplier<AbstractProcessor> sup)

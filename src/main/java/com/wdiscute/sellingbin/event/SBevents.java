@@ -129,6 +129,24 @@ public class SBevents
         );
 
         event.addPackFinders(
+                SellingBin.rl("built_in_datapacks/selling_bin_hearth_and_harvest_compat"),
+                PackType.SERVER_DATA,
+                Component.literal("Selling Bin - Hearth and Harvest"),
+                packSource,
+                false,
+                Pack.Position.TOP
+        );
+
+        event.addPackFinders(
+                SellingBin.rl("built_in_datapacks/selling_bin_overgeared_compat"),
+                PackType.SERVER_DATA,
+                Component.literal("Selling Bin - Overgeared"),
+                packSource,
+                false,
+                Pack.Position.TOP
+        );
+
+        event.addPackFinders(
                 SellingBin.rl("built_in_datapacks/selling_bin_currency_numismatics_coins"),
                 PackType.SERVER_DATA,
                 Component.literal("Selling Bin - Numismatics"),

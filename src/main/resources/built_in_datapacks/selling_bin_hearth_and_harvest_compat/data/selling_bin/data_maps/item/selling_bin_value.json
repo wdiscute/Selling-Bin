@@ -1,0 +1,330 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hearthandharvest"
+    }
+  ],
+  "values": {
+    "hearthandharvest:beer": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:blueberry_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:cheese_wheel": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:cherry_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:glow_berry_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:goat_cheese_wheel": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:green_grape_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:hard_cider": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:mead": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:melon_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:moonshine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:pickled_beetroots": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:pickled_cabbage": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:pickled_carrots": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:pickled_onions": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:pickled_potatoes": {
+      "base_value": 50,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:raspberry_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:red_grape_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:root_beer": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    },
+    "hearthandharvest:sweet_berry_wine": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "selling_bin:food_processor"
+        },
+        {
+          "type": "selling_bin:vintage_processor",
+          "vintage_multipliers": {
+            "aged": 1.5,
+            "fine": 3.0,
+            "reserve": 5.0
+          }
+        }
+      ]
+    }
+  }
+}
