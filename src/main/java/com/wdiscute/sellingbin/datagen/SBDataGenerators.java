@@ -39,5 +39,8 @@ public class SBDataGenerators
         //data map
         gen.addProvider(true, new DGSBDataMapsProvider(output, lookupProvider));
 
+        //advancements
+        gen.addProvider(true, new DGSBAdvancementProvider(output, lookupProvider));
+
     }
 }

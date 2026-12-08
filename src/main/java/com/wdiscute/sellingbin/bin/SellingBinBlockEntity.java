@@ -1,9 +1,16 @@
 package com.wdiscute.sellingbin.bin;
 
+import com.wdiscute.sellingbin.SBConfig;
+import com.wdiscute.sellingbin.SellingBinApi;
 import com.wdiscute.sellingbin.compat.NumismaticsCompat;
+import com.wdiscute.sellingbin.event.SellingBinSellEvent;
+import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.registry.SBBlockEntities;
+import com.wdiscute.sellingbin.registry.SBCriterionTriggers;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
 import com.wdiscute.sellingbin.registry.SBDataComponents;
+import com.wdiscute.utils.MaybeStack;
+import com.wdiscute.utils.ValueHelper;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -15,6 +22,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,11 +41,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
 import net.nikdo53.tinymultiblocklib.blockentities.AbstractMultiBlockEntity;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements WorldlyContainer, MenuProvider
 {
@@ -47,16 +57,104 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     public boolean instaSell = false;
     public boolean sound = true;
     public Currency currencySelected = Currency.NONE;
-    public List<Currency> currencies;
-    public List<Currency> currenciesReversed;
+    public UUID owner;
+    public List<AbstractProcessor> ownerProcessors = List.of();
+    public List<ItemStack> storage = new ArrayList<>();
+    public long lastSellDay = 0;
     private Component name = Component.empty();
 
     public SellingBinBlockEntity(BlockPos pos, BlockState blockState)
     {
         super(SBBlockEntities.SELLING_BIN.get(), pos, blockState);
         this.itemStacks = NonNullList.withSize(3, ItemStack.EMPTY);
-        this.currencies = Currency.getCurrencies();
-        this.currenciesReversed = currencies.reversed();
+    }
+
+    public void refreshOwnerProcessors()
+    {
+        if (owner == null || !(level instanceof ServerLevel serverLevel)) return;
+
+        Player player = serverLevel.getServer().getPlayerList().getPlayer(owner);
+        if (player == null) return;
+
+        ownerProcessors = List.copyOf(SellingBinApi.getProcessors(player));
+        setChanged();
+    }
+
+    public long currentDay()
+    {
+        return level.getOverworldClockTime() / 24000;
+    }
+
+    //stores the sell slot item when the incoming one can't stack onto it
+    public void storeIfBlocking(ItemStack incoming)
+    {
+        ItemStack inSlot = getItem(SellingBinMenu.ITEM_SLOT);
+        if (!isBlocking(incoming)) return;
+
+        //storage full
+        if (getStoredCount() + inSlot.getCount() > SBConfig.STORAGE.get()) return;
+
+        storage.add(inSlot);
+        itemStacks.set(SellingBinMenu.ITEM_SLOT, ItemStack.EMPTY);
+        setChanged();
+    }
+
+    //if the incoming item can't stack onto the sell slot item
+    public boolean isBlocking(ItemStack incoming)
+    {
+        ItemStack inSlot = getItem(SellingBinMenu.ITEM_SLOT);
+        if (inSlot.isEmpty()) return false;
+
+        return !ItemStack.isSameItemSameComponents(inSlot, incoming) || inSlot.getCount() >= inSlot.getMaxStackSize();
+    }
+
+    //value of the sell slot and everything in storage
+    public int getPlannedValue()
+    {
+        int value = Currency.calculateValueFromSingleStack(getItem(SellingBinMenu.ITEM_SLOT), this) * getItem(SellingBinMenu.ITEM_SLOT).getCount();
+        for (ItemStack stack : storage)
+            value += Currency.calculateValueFromSingleStack(stack, this) * stack.getCount();
+
+        return value;
+    }
+
+    public int getStoredCount()
+    {
+        int count = 0;
+        for (ItemStack stack : storage)
+            count += stack.getCount();
+
+        return count;
+    }
+
+    //refills the sell slot from storage
+    void retrieveFromStorage()
+    {
+        if (!getItem(SellingBinMenu.ITEM_SLOT).isEmpty() || storage.isEmpty()) return;
+
+        itemStacks.set(SellingBinMenu.ITEM_SLOT, storage.removeLast());
+        setChanged();
+    }
+
+    //sells the sell slot and everything in storage, unsold items go back to storage
+    public void sellStorage()
+    {
+        List<ItemStack> toSell = new ArrayList<>(storage);
+        toSell.add(getItem(SellingBinMenu.ITEM_SLOT));
+        storage.clear();
+
+        List<ItemStack> unsold = new ArrayList<>();
+        for (ItemStack stack : toSell)
+        {
+            itemStacks.set(SellingBinMenu.ITEM_SLOT, stack);
+            sell(true);
+            if (!getItem(SellingBinMenu.ITEM_SLOT).isEmpty()) unsold.add(getItem(SellingBinMenu.ITEM_SLOT));
+        }
+
+        itemStacks.set(SellingBinMenu.ITEM_SLOT, ItemStack.EMPTY);
+        storage.addAll(unsold);
+        retrieveFromStorage();
+        update();
     }
 
     void playSound(SoundEvent soundEvent)
@@ -84,24 +182,36 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
     public void sell(boolean all)
     {
+        if (getItem(SellingBinMenu.ITEM_SLOT).isEmpty()) return;
+
+        refreshOwnerProcessors();
         int value = Currency.calculateValueFromSingleStack(getItem(SellingBinMenu.ITEM_SLOT), this);
-        SBDataMaps.ItemValue itemValue = SBDataMaps.getOrDefault(getItem(SellingBinMenu.ITEM_SLOT), SBDataMaps.SELLING_BIN_VALUE, SBDataMaps.ItemValue.EMPTY);
+        List<AbstractProcessor> processors = Currency.getProcessors(getItem(SellingBinMenu.ITEM_SLOT), this, null);
         if (value <= 0) return;
 
+        //copy of the item being sold
+        ItemStack soldStack = getItem(SellingBinMenu.ITEM_SLOT).copyWithCount(1);
+
         boolean sold = false;
+        int amountSold = 0;
 
         while (getItem(SellingBinMenu.ITEM_SLOT).getCount() > 0)
         {
-            itemValue.processors().forEach(o -> o.onSellStart(getItem(SellingBinMenu.ITEM_SLOT)));
-            storedValue += value;
-            if (itemValue.processors().stream().noneMatch(o -> o.shouldCancelShrink(getItem(SellingBinMenu.ITEM_SLOT))))
+            processors.forEach(o -> o.onSellStart(getItem(SellingBinMenu.ITEM_SLOT)));
+            boolean shrink = processors.stream().noneMatch(o -> o.shouldCancelShrink(getItem(SellingBinMenu.ITEM_SLOT)));
+            if (shrink)
                 getItem(SellingBinMenu.ITEM_SLOT).shrink(1);
 
             sold = true;
-            itemValue.processors().forEach(o -> o.onSellComplete(getItem(SellingBinMenu.ITEM_SLOT)));
-            if (!all)
+            amountSold++;
+            processors.forEach(o -> o.onSellComplete(getItem(SellingBinMenu.ITEM_SLOT)));
+
+            //sell only once when the item wasn't shrunk
+            if (!all || !shrink)
             {
-                forceUpdate();
+                onSold(soldStack, amountSold, value * amountSold);
+                retrieveFromStorage();
+                update();
                 if (!level.isClientSide() && sound)
                     level.playSound(null, getBlockPos(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.2f, 1.3f);
                 return;
@@ -109,10 +219,30 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         }
 
         if (sold)
+        {
+            onSold(soldStack, amountSold, value * amountSold);
             if (!level.isClientSide() && sound)
                 level.playSound(null, getBlockPos(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.2f, 1.3f);
+        }
 
-        forceUpdate();
+        update();
+    }
+
+    //award item sold criterion to the owner, post the sell event and store its price
+    private void onSold(ItemStack stack, int amount, int price)
+    {
+        if (!(level instanceof ServerLevel serverLevel))
+        {
+            storedValue += price;
+            return;
+        }
+
+        ServerPlayer player = owner == null ? null : serverLevel.getServer().getPlayerList().getPlayer(owner);
+        if (player != null)
+            SBCriterionTriggers.ITEM_SOLD.get().trigger(player, stack);
+
+        SellingBinSellEvent event = NeoForge.EVENT_BUS.post(new SellingBinSellEvent(player, stack, amount, price, this));
+        storedValue += event.getPrice();
     }
 
     public int getProgressAvailable()
@@ -120,44 +250,20 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         return storedValue + SBDataMaps.getOrDefault(getItem(SellingBinMenu.RESULT_SLOT), SBDataMaps.SELLING_BIN_CURRENCIES, 0) * getItem(SellingBinMenu.RESULT_SLOT).getCount();
     }
 
-    public void forceUpdate()
-    {
-        currencyCached = null;
-        extraUpdate = true;
-        update();
-    }
-
-    //updates result slot to the highest possible currency
-    boolean extraUpdate = false;
-    Currency currencyCached = null;
-    int cachedOutputCount = 0;
-
     public void update()
     {
-        if (level.isClientSide()) return;
-        updateToClient();
+        if (level == null || level.isClientSide()) return;
 
         ItemStack result = getItem(SellingBinMenu.RESULT_SLOT);
         ItemStack card = getItem(SellingBinMenu.CARD_SLOT);
-
-        //prevent unnecessary updates for better performance
-        boolean shouldRun = false;
-        if (currencySelected != currencyCached) shouldRun = true;
-        if (extraUpdate) shouldRun = true;
-        if (cachedOutputCount != result.getCount()) shouldRun = true;
-
-        if (!shouldRun) return;
-        currencyCached = currencySelected;
-        cachedOutputCount = result.getCount();
-        extraUpdate = false;
 
         int progressAvailable = getProgressAvailable();
 
         //if none run through all currencies to find the highest one
         if (currencySelected.isNone())
-            for (Currency c : currenciesReversed)
+            for (Currency c : Currency.getCurrencies().reversed())
             {
-                if (progressAvailable > c.value())
+                if (progressAvailable >= c.value())
                 {
                     if (!result.is(c.item())) result = new ItemStack(c.item());
 
@@ -191,7 +297,8 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
             if (NumismaticsCompat.deposit(result, card))
             {
                 setItem(SellingBinMenu.RESULT_SLOT, ItemStack.EMPTY);
-                forceUpdate();
+                update();
+                return;
             }
         }
 
@@ -222,7 +329,12 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         //sound
         output.putBoolean("sound", sound);
 
+        //owner
+        ValueHelper.store("owner", UUIDUtil.CODEC, owner, output);
+        ValueHelper.store("owner_processors", AbstractProcessor.ABSTRACT_PROCESSOR_CODEC_LIST, ownerProcessors, output);
+
         //currency selected
+        List<Currency> currencies = Currency.getCurrencies();
         if (!currencySelected.isNone())
         {
             for (int i = 0; i < currencies.size(); i++)
@@ -233,6 +345,12 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
         //stored progress
         output.putInt("stored_progress", storedValue);
+
+        //last sell day
+        output.putLong("last_sell_day", lastSellDay);
+
+        //storage
+        ValueHelper.store("storage", ItemStack.CODEC.listOf(), storage, output);
 
         //save items (from ShulkerBoxBlockEntity)
         ContainerHelper.saveAllItems(output, this.itemStacks);
@@ -252,7 +370,12 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         //sound
         sound = input.getBooleanOr("sound", true);
 
+        //owner
+        owner = ValueHelper.read("owner", UUIDUtil.CODEC, input).orElse(null);
+        ownerProcessors = ValueHelper.read("owner_processors", AbstractProcessor.ABSTRACT_PROCESSOR_CODEC_LIST, input).orElse(List.of());
+
         //currency
+        List<Currency> currencies = Currency.getCurrencies();
         int currency = input.getIntOr("currency", -1);
         if (currency == -1) currencySelected = Currency.NONE;
         else if (currencies.size() > currency)
@@ -260,6 +383,12 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
         //stored progress
         storedValue = input.getIntOr("stored_progress", 0);
+
+        //last sell day
+        lastSellDay = input.getLongOr("last_sell_day", 0);
+
+        //storage
+        storage = new ArrayList<>(ValueHelper.read("storage", ItemStack.CODEC.listOf(), input).orElse(List.of()));
 
         //retrieve items (from ShulkerBoxBlockEntity)
         this.itemStacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
@@ -312,6 +441,12 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
             this.setChanged();
         }
 
+        //refill result slot when taken from
+        if (slot == SellingBinMenu.RESULT_SLOT) update();
+
+        //refill sell slot from storage
+        if (slot == SellingBinMenu.ITEM_SLOT) retrieveFromStorage();
+
         return itemstack;
     }
 
@@ -326,6 +461,7 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     {
         this.getItems().set(slot, stack);
         stack.limitSize(this.getMaxStackSize(stack));
+        if (slot == SellingBinMenu.ITEM_SLOT) retrieveFromStorage();
         this.setChanged();
     }
 
@@ -350,10 +486,15 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     public void updateToClient()
     {
         setChanged();
+    }
+
+    //syncs to the client on every change
+    @Override
+    public void setChanged()
+    {
+        super.setChanged();
         if (level instanceof ServerLevel serverLevel)
-        {
             serverLevel.sendBlockUpdated(getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
-        }
     }
 
     @Override
@@ -375,6 +516,7 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
             components.set(DataComponents.CUSTOM_NAME, this.name);
         components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
         components.set(SBDataComponents.STORED_VALUE, storedValue);
+        components.set(SBDataComponents.STORAGE, storage.stream().map(MaybeStack::new).toList());
     }
 
     @Override
@@ -383,6 +525,7 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         super.applyImplicitComponents(components);
         components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(this.getItems());
         storedValue = components.getOrDefault(SBDataComponents.STORED_VALUE, 0);
+        storage = new ArrayList<>(components.getOrDefault(SBDataComponents.STORAGE, List.<MaybeStack>of()).stream().map(MaybeStack::toStack).filter(o -> !o.isEmpty()).toList());
         this.name = components.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty());
     }
 
@@ -396,8 +539,7 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     @Override
     public boolean canPlaceItemThroughFace(int i, ItemStack itemStack, @org.jetbrains.annotations.Nullable Direction direction)
     {
-        int value = Currency.calculateValueFromSingleStack(itemStack, this);
-        return value > 0 && direction != Direction.DOWN;
+        return Currency.canPlaceInBin(itemStack, this) && direction != Direction.DOWN;
     }
 
     @Override
@@ -408,13 +550,23 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
     public void tick()
     {
+        //sell when a new day starts
+        if (SBConfig.SELL_ONCE_A_DAY.get())
+        {
+            if (currentDay() != lastSellDay)
+            {
+                lastSellDay = currentDay();
+                sellStorage();
+            }
+            return;
+        }
 
-        update();
-        if (instaSell) sell(true);
+        if (instaSell && !getItem(SellingBinMenu.ITEM_SLOT).isEmpty()) sellStorage();
     }
 
     public void cycleCurrency()
     {
+        List<Currency> currencies = Currency.getCurrencies();
         if (currencySelected.isNone())
         {
             currencySelected = currencies.getFirst();
@@ -437,7 +589,6 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
         currencySelected = Currency.NONE;
         update();
-        updateToClient();
     }
 
     public void toggleSound()

@@ -107,6 +107,11 @@ public class SellingBinJeiPlugin implements IModPlugin
     {
         registration.addCraftingStation(SellingBinSellingJeiRecipe.Recipe.TYPE, SBBlocks.SELLING_BIN.asItem().getDefaultInstance());
         registration.addCraftingStation(SellingBinCurrencyJeiRecipe.Recipe.TYPE, SBBlocks.SELLING_BIN.asItem().getDefaultInstance());
+
+        //currencies open the currencies tab
+        for (ItemStack stack : currencies)
+            if (!stack.isEmpty())
+                registration.addCraftingStation(SellingBinCurrencyJeiRecipe.Recipe.TYPE, stack);
     }
 
     @Override

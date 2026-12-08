@@ -28,7 +28,8 @@
                 "minecraft:container",
                 "minecraft:lock",
                 "minecraft:container_loot",
-                "selling_bin:stored_value"
+                "selling_bin:stored_value",
+                "selling_bin:storage"
               ],
               "source": "block_entity"
             }

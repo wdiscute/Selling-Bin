@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "item_sold": {
+      "trigger": "selling_bin:item_sold"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.selling_bin.first_sale.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "selling_bin:selling_bin"
+    },
+    "title": {
+      "translate": "advancements.selling_bin.first_sale.title"
+    }
+  },
+  "requirements": [
+    [
+      "item_sold"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

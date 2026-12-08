@@ -1,6 +1,8 @@
 package com.wdiscute.sellingbin.jei;
 
 import com.wdiscute.sellingbin.SellingBin;
+import com.wdiscute.sellingbin.bin.Currency;
+import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
 import com.wdiscute.sellingbin.registry.SBBlocks;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -16,9 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-
-import java.util.List;
 
 public class SellingBinCurrencyJeiRecipe extends AbstractRecipeCategory<SellingBinCurrencyJeiRecipe.Recipe>
 {
@@ -29,7 +28,7 @@ public class SellingBinCurrencyJeiRecipe extends AbstractRecipeCategory<SellingB
                 Recipe.TYPE,
                 Component.translatable("emi.category.selling_bin.selling_bin_currencies"),
                 guiHelper.createDrawableItemLike(SBBlocks.SELLING_BIN),
-                SellingBinJeiPlugin.currencies.isEmpty() || SellingBinJeiPlugin.currencies.get(0).isEmpty() ? 350 : 120,
+                SellingBinJeiPlugin.currencies.isEmpty() || SellingBinJeiPlugin.currencies.get(0).isEmpty() ? 350 : 150,
                 SellingBinJeiPlugin.currencies.isEmpty() || SellingBinJeiPlugin.currencies.get(0).isEmpty() ? 100 : 20
         );
     }
@@ -39,12 +38,8 @@ public class SellingBinCurrencyJeiRecipe extends AbstractRecipeCategory<SellingB
     {
         if (SellingBinJeiPlugin.currencies.isEmpty() || SellingBinJeiPlugin.currencies.get(0).isEmpty()) return;
 
-        builder.addInputSlot(5, 2)
-                .addItemStacks(SellingBinJeiPlugin.sellables.isEmpty() ? List.of(Items.BARRIER.getDefaultInstance()) : SellingBinJeiPlugin.sellables);
-
-        builder.addOutputSlot(45, 2)
+        builder.addOutputSlot(5, 2)
                 .add(new ItemStack(recipe.item));
-
     }
 
     @Override
@@ -57,13 +52,9 @@ public class SellingBinCurrencyJeiRecipe extends AbstractRecipeCategory<SellingB
             return;
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.ARROW, 25, 2, 192, 16, 16, 16, 16, 16, 256, 256);
-
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 0, 0, 18, 18, 18, 18, 18, 18);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 44, 1, 0, 0, 18, 18, 18, 18, 18, 18);
 
-        guiGraphics.text(Minecraft.getInstance().font, Component.literal(recipe.itemValue + " ").append(Component.translatable("gui.selling_bin.value")),
-                67, 7, 0xff000000, false);
+        CurrencyTooltipRenderer.renderParts(guiGraphics, Minecraft.getInstance().font, CurrencyTooltipRenderer.getCurrencyParts(new Currency(recipe.item, recipe.itemValue)), 27, 2, 0xff000000, false);
     }
 
     @Override
