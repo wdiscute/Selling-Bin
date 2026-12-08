@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -56,20 +57,30 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player)
     {
-        BlockEntity blockentity = level.getBlockEntity(pos);
-        if (blockentity instanceof SellingBinBlockEntity tbbe && level.getBlockEntity(tbbe.getCenter()) instanceof SellingBinBlockEntity centerBin && centerBin.isCenter())
-        {
-            if (!level.isClientSide)
-            {
-                ItemStack itemstack = new ItemStack(SBBlocks.SELLING_BIN.asItem());
-                itemstack.applyComponents(centerBin.collectComponents());
-                ItemEntity itementity = new ItemEntity(level, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, itemstack);
-                itementity.setDefaultPickUpDelay();
-                level.addFreshEntity(itementity);
-            }
-        }
-
+        dropBin(level, pos);
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion)
+    {
+        dropBin(level, pos);
+        super.onBlockExploded(state, level, pos, explosion);
+    }
+
+    //drops the bin with its stored value, storage and items, once per bin
+    private void dropBin(Level level, BlockPos pos)
+    {
+        if (level.isClientSide) return;
+
+        if (level.getBlockEntity(pos) instanceof SellingBinBlockEntity part && level.getBlockEntity(part.getCenter()) instanceof SellingBinBlockEntity centerBin && centerBin.isCenter())
+        {
+            ItemStack itemstack = new ItemStack(SBBlocks.SELLING_BIN.asItem());
+            itemstack.applyComponents(centerBin.collectComponents());
+            ItemEntity itementity = new ItemEntity(level, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, itemstack);
+            itementity.setDefaultPickUpDelay();
+            level.addFreshEntity(itementity);
+        }
     }
 
     @Override
