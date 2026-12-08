@@ -27,10 +27,6 @@
     "minecraft:honey_bottle": {
       "base_value": 150,
       "processors": []
-    },
-    "minecraft:ominous_bottle": {
-      "base_value": 0,
-      "processors": []
     }
   }
 }
