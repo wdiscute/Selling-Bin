@@ -11,7 +11,7 @@ public class SellingBinItemSlot extends Slot
 
     public SellingBinItemSlot(SellingBinMenu menu, Container container, int slot, int x, int y, boolean isServer)
     {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Section.INPUT);
         this.menu = menu;
         this.isServer = isServer;
     }

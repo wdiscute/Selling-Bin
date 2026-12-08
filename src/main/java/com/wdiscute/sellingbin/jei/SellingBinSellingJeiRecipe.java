@@ -15,7 +15,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -65,9 +65,9 @@ public class SellingBinSellingJeiRecipe extends AbstractRecipeCategory<SellingBi
         }
 
         Font font = Minecraft.getInstance().font;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.ARROW, 25, 2, 192, 16, 16, 16, 16, 16, 256, 256);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 0, 0, 18, 18, 18, 18, 18, 18);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 44, 1, 0, 0, 18, 18, 18, 18, 18, 18);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SellingBinJeiPlugin.ARROW, 25, 2, 192, 16, 16, 16, 16, 16, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 0, 0, 18, 18, 18, 18, 18, 18);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 44, 1, 0, 0, 18, 18, 18, 18, 18, 18);
 
         CurrencyTooltipRenderer.renderParts(guiGraphics, font, CurrencyTooltipRenderer.getParts(recipe.price), 67, 2, 0xff000000, false);
 

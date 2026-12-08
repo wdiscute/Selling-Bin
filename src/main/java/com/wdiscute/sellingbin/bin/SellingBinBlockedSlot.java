@@ -10,7 +10,7 @@ public class SellingBinBlockedSlot extends Slot
 
     public SellingBinBlockedSlot(Container container, int slot)
     {
-        super(container, slot, 3990, 0);
+        super(container, slot, 3990, 0, Section.CONTAINER);
     }
 
     @Override

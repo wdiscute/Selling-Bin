@@ -12,7 +12,7 @@ public class SellingBinResultSlot extends Slot
 
     public SellingBinResultSlot(SellingBinMenu menu, Container container, int slot, int x, int y, boolean isServer)
     {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Section.RESULT);
         this.menu = menu;
         this.isServer = isServer;
     }

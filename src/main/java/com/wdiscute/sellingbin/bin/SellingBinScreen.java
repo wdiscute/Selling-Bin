@@ -99,14 +99,17 @@ public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym)
+    protected void extractLabels(GuiGraphicsExtractor graphics)
     {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor g)
     {
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g);
+
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
 
         double x = mouseX - uiX;
         double y = mouseY - uiY;
@@ -234,9 +237,9 @@ public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
+    public void extractBackground(GuiGraphicsExtractor g)
     {
-        super.extractBackground(g, mouseX, mouseY, a);
+        super.extractBackground(g);
         TEXTURE.render(g, uiX, uiY, 0, 0, this.imageWidth, this.imageHeight);
 
         //sell and auto sell buttons

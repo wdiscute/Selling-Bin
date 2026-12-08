@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
 }
 
@@ -56,10 +56,10 @@ dependencies {
     jarJar(implementation("net.nikdo53:tiny-multiblock-lib-neoforge-26.3:4.0.1"))
 
     //wdutils
-    jarJar(implementation("com.wdiscute:wdUtils:3.0-NEOFORGE-26.3"))
+    jarJar(implementation("com.wdiscute:wdUtils:3.1-NEOFORGE-26.4"))
 
     //FTS
-    jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.3"))
+    jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.4"))
 
     //JEI
     compileOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"

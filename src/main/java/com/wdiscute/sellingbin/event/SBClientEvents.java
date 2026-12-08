@@ -8,23 +8,24 @@ import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
 import com.wdiscute.sellingbin.bin.SellingBinRenderer;
 import com.wdiscute.sellingbin.bin.SellingBinScreen;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 
 @EventBusSubscriber(modid = SellingBin.MOD_ID, value = Dist.CLIENT)
 public class SBClientEvents
 {
-    @SubscribeEvent
-    public static void registerScreens(RegisterMenuScreensEvent event)
+    public static void register(IEventBus eventBus)
     {
-        event.register(SBMenuTypes.SELLING_BIN_MENU.get(), SellingBinScreen::new);
-    }
+        DeferredClientRegister.MenuScreen screens = new DeferredClientRegister.MenuScreen(SellingBin.MOD_ID);
+        screens.registerScreen(SBMenuTypes.SELLING_BIN_MENU, SellingBinScreen::new);
+        screens.register(eventBus);
 
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event)
-    {
-        event.registerBlockEntityRenderer(SBBlockEntities.SELLING_BIN.get(), SellingBinRenderer::new);
+        DeferredClientRegister.BlockEntityRenderers blockEntityRenderers = new DeferredClientRegister.BlockEntityRenderers(SellingBin.MOD_ID);
+        blockEntityRenderers.registerRenderer(SBBlockEntities.SELLING_BIN, SellingBinRenderer::new);
+        blockEntityRenderers.register(eventBus);
     }
 
     @SubscribeEvent

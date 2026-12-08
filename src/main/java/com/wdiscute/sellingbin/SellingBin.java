@@ -1,6 +1,7 @@
 package com.wdiscute.sellingbin;
 
 import com.mojang.logging.LogUtils;
+import com.wdiscute.sellingbin.event.SBClientEvents;
 import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.processors.SBProcessors;
 import com.wdiscute.sellingbin.registry.*;
@@ -63,8 +64,9 @@ public class SellingBin
     @Mod(value = SellingBin.MOD_ID, dist = Dist.CLIENT)
     public static class Client
     {
-        public Client(ModContainer modContainer)
+        public Client(IEventBus modEventBus, ModContainer modContainer)
         {
+            SBClientEvents.register(modEventBus);
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
     }

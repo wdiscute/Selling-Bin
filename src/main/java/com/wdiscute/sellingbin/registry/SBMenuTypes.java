@@ -11,14 +11,12 @@ import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
-
 public interface SBMenuTypes
 {
     DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, SellingBin.MOD_ID);
 
-    Supplier<MenuType<SellingBinMenu>> SELLING_BIN_MENU =
+    DeferredHolder<MenuType<?>, MenuType<SellingBinMenu>> SELLING_BIN_MENU =
             registerMenuType("selling_bin_menu", SellingBinMenu::new);
 
     private static <T extends AbstractContainerMenu>DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(String name,

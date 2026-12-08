@@ -12,7 +12,7 @@ import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -52,7 +52,7 @@ public class SellingBinCurrencyJeiRecipe extends AbstractRecipeCategory<SellingB
             return;
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 0, 0, 18, 18, 18, 18, 18, 18);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 0, 0, 18, 18, 18, 18, 18, 18);
 
         CurrencyTooltipRenderer.renderParts(guiGraphics, Minecraft.getInstance().font, CurrencyTooltipRenderer.getCurrencyParts(new Currency(recipe.item, recipe.itemValue)), 27, 2, 0xff000000, false);
     }
