@@ -42,6 +42,12 @@ repositories {
         name = 'Nikdo53 Maven'
         url = 'https://nikdo53.github.io'
     }
+
+    //Kaupen
+    maven {
+        name = "Kaupenjoe"
+        url = "https://maven.kaupenjoe.net/releases"
+    }
 }
 
 dependencies {
@@ -49,11 +55,15 @@ dependencies {
     //tiny multiblock lib
     jarJar(implementation("net.nikdo53:tiny-multiblock-lib-neoforge-26.3:4.0.1"))
 
+    //wdutils
+    jarJar(implementation("com.wdiscute:wdUtils:3.0-NEOFORGE-26.3"))
+
     //FTS
     jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.3"))
 
     //JEI
-    compileOnly "mezz.jei:jei-26.3-neoforge:31.9.0.56"
+    compileOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
+    runtimeOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
 }
 
 base {

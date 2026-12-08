@@ -1,24 +1,24 @@
 package com.wdiscute.sellingbin.bin;
 
+import com.mojang.datafixers.util.Either;
+import com.wdiscute.sellingbin.SBConfig;
 import com.wdiscute.sellingbin.SellingBin;
+import com.wdiscute.utils.ScreenUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.joml.Matrix3x2fStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,13 +26,11 @@ import java.util.Optional;
 
 public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
 {
-    private static final Identifier TEXTURE = SellingBin.rl("textures/gui/selling_bin/selling_bin_background.png");
-    private static final Identifier CARD = SellingBin.rl("textures/gui/selling_bin/card_slot.png");
+    private static final ScreenUtils.Image TEXTURE = new ScreenUtils.Image(SellingBin.rl("textures/gui/selling_bin/selling_bin_background.png"), 256, 256);
 
     private int uiX = 0;
     private int uiY = 0;
     int imageHeight = 176;
-    private static boolean numismatics = false;
 
     private boolean mousePressed;
 
@@ -58,44 +56,43 @@ public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
         double x = event.x() - uiX;
         double y = event.y() - uiY;
 
-        //System.out.println("clicked relative x: " + x);
-        //System.out.println("clicked relative y: " + y);
-
-
         //sell / sell all
-        if (x > 80 && x < 121 && y > 10 && y < 24 && !menu.be.instaSell)
+        LocalPlayer player = Minecraft.getInstance().player;
+        MultiPlayerGameMode gameMode = Minecraft.getInstance().gameMode;
+        boolean daily = SBConfig.SELL_ONCE_A_DAY.get();
+        if (x > 80 && x < 121 && y > 10 && y < 24 && !menu.be.instaSell && !daily)
         {
             mousePressed = true;
             if (menu.be.getItem(0).isEmpty())
-                Minecraft.getInstance().player.playSound(SoundEvents.DISPENSER_FAIL, 0.7f, SellingBin.r.nextFloat() / 8 + 1f);
+                player.playSound(SoundEvents.DISPENSER_FAIL, 0.7f, SellingBin.r.nextFloat() / 8 + 1f);
 
             if (Minecraft.getInstance().hasShiftDown())
                 //sell all
-                Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, 68);
+                gameMode.handleInventoryButtonClick(this.menu.containerId, 68);
             else
                 //sell
-                Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, 67);
+                gameMode.handleInventoryButtonClick(this.menu.containerId, 67);
         }
 
         //toggle currency
         if (x > 126 && x < 137 && y > 40 && y < 51)
         {
-            Minecraft.getInstance().player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 1f);
-            Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, 70);
+            player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 1f);
+            gameMode.handleInventoryButtonClick(this.menu.containerId, 70);
         }
 
         //toggle sound
         if (x > 140 && x < 151 && y > 40 && y < 51)
         {
-            Minecraft.getInstance().player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 1f);
-            Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, 71);
+            player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 1f);
+            gameMode.handleInventoryButtonClick(this.menu.containerId, 71);
         }
 
         //toggle insta-sell
-        if (x > 56 && x < 70 && y > 10 && y < 24)
+        if (x > 56 && x < 70 && y > 10 && y < 24 && !daily)
         {
-            Minecraft.getInstance().player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 1f);
-            Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, 69);
+            player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.7f, 1f);
+            gameMode.handleInventoryButtonClick(this.menu.containerId, 69);
         }
 
         return super.mouseClicked(event, doubleClick);
@@ -106,50 +103,57 @@ public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
     {
     }
 
-    public void renderTooltip(GuiGraphicsExtractor guiGraphics, Component component, int mouseX, int mouseY)
-    {
-        renderTooltip(guiGraphics, List.of(component), mouseX, mouseY);
-    }
-
-    public void renderTooltip(GuiGraphicsExtractor guiGraphics, List<Component> components, int mouseX, int mouseY)
-    {
-        guiGraphics.setTooltipForNextFrame(this.font,
-                components,
-                Optional.empty(),
-                mouseX,
-                mouseY
-        );
-    }
-
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick)
     {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
 
         double x = mouseX - uiX;
         double y = mouseY - uiY;
-
+        Matrix3x2fStack pose = g.pose();
+        boolean daily = SBConfig.SELL_ONCE_A_DAY.get();
 
         int progressAvailable = menu.be.getProgressAvailable();
+
+        //arrow tooltip
+        if (x > 79 && x < 96 && y > 37 && y < 54)
+        {
+            List<Either<FormattedText, TooltipComponent>> elements = new ArrayList<>();
+
+            //stored currency
+            elements.add(Either.left(Component.translatable("gui.selling_bin.currencies")));
+            elements.add(Either.right(new CurrencyTooltip(progressAvailable, 1)));
+
+            //storage
+            elements.add(Either.left(Component.empty()));
+            elements.add(Either.left(Component.translatable("gui.selling_bin.storage")));
+            elements.add(Either.left(Component.literal(menu.be.getStoredCount() + "/" + SBConfig.STORAGE.get())));
+
+            //planned sale
+            if (SBConfig.SHOW_PLANNED_SALE.get())
+            {
+                elements.add(Either.left(Component.empty()));
+                elements.add(Either.left(Component.translatable("gui.selling_bin.planned_sale")));
+                elements.add(Either.right(new CurrencyTooltip(menu.be.getPlannedValue(), 1)));
+            }
+
+            g.setComponentTooltipFromElementsForNextFrame(font, elements, mouseX, mouseY, ItemStack.EMPTY);
+        }
 
         //render arrow
         //scales [0, SELLING_BIN_LOWEST_VALUE]   ->   [0, 16]
         Currency currency = menu.be.currencySelected;
-        if (currency.isNone()) currency = menu.be.currencies.getFirst();
+        if (currency.isNone()) currency = Currency.getCurrencies().getFirst();
         int arrow = (int) ((((float) progressAvailable) / ((float) currency.value())) * 16);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
-                uiX + 80, uiY + 37,
-                192, 16,
-                Math.clamp(arrow, 0, 16), 16,
-                256, 256);
+        TEXTURE.render(g, uiX + 80, uiY + 37, 192, 16, Math.clamp(arrow, 0, 16), 16);
 
         //insta sell pressed
-        if (menu.be.instaSell)
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 80, uiY + 11, 192, 128, 42, 13, 256, 256);
+        if (menu.be.instaSell && !daily)
+            TEXTURE.render(g, uiX + 80, uiY + 11, 192, 128, 42, 13);
 
         //sell button pressed down
         if (mousePressed)
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 80, uiY + 11, 192, 128, 42, 13, 256, 256);
+            TEXTURE.render(g, uiX + 80, uiY + 11, 192, 128, 42, 13);
 
         //sell / sell all
         MutableComponent sellComp;
@@ -159,40 +163,53 @@ public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
             sellComp = Component.translatable("gui.selling_bin.sell");
 
         //sell text
-        renderCenteredString(guiGraphics, this.font, sellComp, uiX + 101, uiY + 14, 0xff87583a, false);
+        if (!daily)
+            ScreenUtils.centeredText(g, this.font, sellComp, uiX + 101, uiY + 14, 0xff87583a, false);
 
         //sell outline when hovering
-        if (x > 80 && x < 121 && y > 10 && y < 24 && !menu.be.instaSell)
+        if (x > 80 && x < 121 && y > 10 && y < 24 && !menu.be.instaSell && !daily)
         {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 79, uiY + 10, 192, 80, 48, 16, 256, 256);
-            renderCenteredFatString(guiGraphics, sellComp, uiX + 101, uiY + 14, 0xff87583a);
+            TEXTURE.render(g, uiX + 79, uiY + 10, 192, 80, 48, 16);
+            ScreenUtils.centeredText(g, this.font, sellComp, uiX + 101 + 1, uiY + 14, 0xffffffff, false);
+            ScreenUtils.centeredText(g, this.font, sellComp, uiX + 101 - 1, uiY + 14, 0xffffffff, false);
+            ScreenUtils.centeredText(g, this.font, sellComp, uiX + 101, uiY + 14 + 1, 0xffffffff, false);
+            ScreenUtils.centeredText(g, this.font, sellComp, uiX + 101, uiY + 14 - 1, 0xffffffff, false);
+            ScreenUtils.centeredText(g, this.font, sellComp, uiX + 101, uiY + 14, 0xff87583a, false);
         }
 
         //insta sell outline when hovering
-        if (x > 56 && x < 70 && y > 10 && y < 24)
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 56, uiY + 10, 192, 96, 16, 16, 256, 256);
-
+        if (x > 56 && x < 70 && y > 10 && y < 24 && !daily)
+            TEXTURE.render(g, uiX + 56, uiY + 10, 192, 96, 16, 16);
 
         //insta sell checkmark
-        if (menu.be.instaSell)
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 56, uiY + 9, 208, 16, 16, 16, 256, 256);
+        if (menu.be.instaSell && !daily)
+            TEXTURE.render(g, uiX + 56, uiY + 9, 208, 16, 16, 16);
+
+        //auto sell tooltip
+        if (x > 58 && x < 69 && y > 12 && y < 23 && !daily)
+        {
+            if (menu.be.instaSell)
+                TEXTURE.render(g, uiX + 55, uiY + 10, 192, 112, 18, 16);
+
+            ScreenUtils.Tooltip.set(Component.translatable("gui.selling_bin.auto_sell"));
+        }
 
         //sound tooltip
         if (x > 140 && x < 151 && y > 40 && y < 51)
-            renderTooltip(guiGraphics, Component.translatable("gui.selling_bin.sell_sound"), mouseX, mouseY);
+            ScreenUtils.Tooltip.set(Component.translatable("gui.selling_bin.sell_sound"));
 
         //render currency selected
         ItemStack currencyStack = new ItemStack(menu.be.currencySelected.item());
         if (currencyStack.isEmpty())
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 128, uiY + 42, 192, 144, 10, 10, 256, 256);
+            TEXTURE.render(g, uiX + 128, uiY + 42, 192, 144, 10, 10);
         else
-            renderItem(guiGraphics, currencyStack, uiX + 124, uiY + 38, 0.5f);
+            ScreenUtils.item(g, currencyStack, uiX + 136, uiY + 50, pose, 0.5f);
 
         //render sound
         ItemStack bell = new ItemStack(Items.BELL);
-        renderItem(guiGraphics, bell, uiX + 138, uiY + 38, 0.5f);
+        ScreenUtils.item(g, bell, uiX + 150, uiY + 50, pose, 0.5f);
         if (!menu.be.sound)
-            renderItem(guiGraphics, new ItemStack(Items.BARRIER), uiX + 138, uiY + 38, 0.5f);
+            ScreenUtils.item(g, new ItemStack(Items.BARRIER), uiX + 150, uiY + 50, pose, 0.5f);
 
         //currency selected tooltip
         if (x > 126 && x < 137 && y > 40 && y < 51)
@@ -210,61 +227,29 @@ public class SellingBinScreen extends AbstractContainerScreen<SellingBinMenu>
 
                 components.add(mutableComponent);
             }
-            renderTooltip(guiGraphics, components, mouseX, mouseY);
+            ScreenUtils.Tooltip.set(components);
         }
 
-        //auto sell tooltip
-        if (x > 58 && x < 69 && y > 12 && y < 23)
-        {
-            if (menu.be.instaSell)
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX + 55, uiY + 10, 192, 112, 18, 16, 256, 256);
-
-            renderTooltip(guiGraphics, Component.translatable("gui.selling_bin.auto_sell"), mouseX, mouseY);
-        }
-
-        //arrow tooltip
-        if (x > 79 && x < 96 && y > 37 && y < 54)
-            renderTooltip(
-                    guiGraphics,
-                    Currency.getListOfCurrenciesFromValue(menu.be.currencies, progressAvailable, true),
-                    mouseX,
-                    mouseY);
-    }
-
-    private void renderItem(GuiGraphicsExtractor guiGraphics, ItemStack itemStack, int x, int y, float scale)
-    {
-        guiGraphics.pose().pushMatrix();
-        guiGraphics.pose().translate(x + 4, y + 4);
-        guiGraphics.pose().scale(0.5f);
-        guiGraphics.item(itemStack, 0, 0);
-        guiGraphics.pose().popMatrix();
+        ScreenUtils.Tooltip.render(g, font, mouseX, mouseY);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)
     {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, uiX, uiY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        super.extractBackground(g, mouseX, mouseY, a);
+        TEXTURE.render(g, uiX, uiY, 0, 0, this.imageWidth, this.imageHeight);
+
+        //sell and auto sell buttons
+        if (!SBConfig.SELL_ONCE_A_DAY.get())
+        {
+            TEXTURE.render(g, uiX + 80, uiY + 11, 192, 48, 42, 13);
+            TEXTURE.render(g, uiX + 57, uiY + 11, 192, 64, 13, 13);
+        }
     }
 
     public SellingBinScreen(SellingBinMenu menu, Inventory playerInventory, Component title)
     {
         super(menu, playerInventory, title);
         ++this.imageHeight;
-    }
-
-    public void renderCenteredString(GuiGraphicsExtractor guiGraphics, Font font, Component text, int x, int y, int color, boolean shadow)
-    {
-        FormattedCharSequence formattedcharsequence = text.getVisualOrderText();
-        guiGraphics.text(font, formattedcharsequence, x - font.width(formattedcharsequence) / 2, y, color, shadow);
-    }
-
-    public void renderCenteredFatString(GuiGraphicsExtractor guiGraphics, Component c, int x, int y, int color)
-    {
-        renderCenteredString(guiGraphics, this.font, c, x + 1, y, 0xffffffff, false);
-        renderCenteredString(guiGraphics, this.font, c, x - 1, y, 0xffffffff, false);
-        renderCenteredString(guiGraphics, this.font, c, x, y + 1, 0xffffffff, false);
-        renderCenteredString(guiGraphics, this.font, c, x, y - 1, 0xffffffff, false);
-        renderCenteredString(guiGraphics, this.font, c, x, y, color, false);
     }
 }

@@ -1,40 +1,35 @@
 package com.wdiscute.sellingbin.event;
 
+import com.mojang.datafixers.util.Either;
 import com.wdiscute.sellingbin.SBConfig;
 import com.wdiscute.sellingbin.SellingBin;
 import com.wdiscute.sellingbin.bin.Currency;
-import net.minecraft.ChatFormatting;
+import com.wdiscute.sellingbin.bin.CurrencyTooltip;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-
-import java.util.List;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 
 @EventBusSubscriber(modid = SellingBin.MOD_ID, value = Dist.CLIENT)
 public class SBTooltipEvents
 {
     @SubscribeEvent
-    public static void tooltipEvent(ItemTooltipEvent event)
+    public static void tooltipEvent(RenderTooltipEvent.GatherComponents event)
     {
-        List<Component> comp = event.getToolTip();
         ItemStack stack = event.getItemStack();
 
         //selling bin info
-        if (Minecraft.getInstance().hasShiftDown() || SBConfig.ALWAYS_SHOW_SELLING_BIN_PRICE.get())
+        if (SBConfig.SHOW_PRICE.get().shouldShow())
         {
             int value = Currency.calculateValueFromSingleStack(stack, Minecraft.getInstance().player);
-            if (value > 0)
-            {
-                MutableComponent literal = Component.literal(Currency.getStringFromValue(value));
-                if (stack.getCount() > 1)
-                    literal.append(Component.literal(" (" + Currency.getStringFromValue(value * stack.getCount()) + ")"));
-                comp.add(1, literal.withStyle(ChatFormatting.DARK_GRAY));
-            }
+
+            //stack price
+            int count = SBConfig.SHOW_STACK_PRICE.get().shouldShow() ? stack.getCount() : 1;
+
+            if (value > 0 && !Currency.getHighestCurrency(value).equals(Currency.EMPTY))
+                event.getTooltipElements().add(1, Either.right(new CurrencyTooltip(value, count)));
         }
     }
 }

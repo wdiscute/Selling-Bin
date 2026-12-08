@@ -19,7 +19,6 @@ public class SellingBinItemSlot extends Slot
     @Override
     public boolean mayPlace(ItemStack stack)
     {
-        int value = Currency.calculateValueFromSingleStack(stack);
-        return value > 0;
+        return Currency.canPlaceInBin(stack, menu.be);
     }
 }

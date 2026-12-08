@@ -6,6 +6,7 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.packs.VanillaBlockLoot;
 import net.minecraft.data.loot.packs.VanillaLootTableProvider;
@@ -38,6 +39,10 @@ public class SBDataGenerators
                 )
                 .add(
                         DGSBRecipeProvider.create()
+                )
+                .add(
+                        Registries.ADVANCEMENT,
+                        new AdvancementProvider(List.of(DGSBAdvancementProvider::new))
                 );
 
 
@@ -49,6 +54,6 @@ public class SBDataGenerators
         //data map - not ran on 26+
         //gen.addProvider(true, new DGSBDataMapsProvider(output, lookupProvider));
 
-        event.createReloadableRegistryObjects(registry);
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(registry);
     }
 }
