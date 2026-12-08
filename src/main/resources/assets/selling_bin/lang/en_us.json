@@ -1,6 +1,31 @@
 {
-  "selling_bin.configuration.always_show_selling_bin_price" : "Always Show Selling Bin Prices",
+  "itemGroup.selling_bin.selling_bin" : "wd's Selling Bin",
+  "section.selling_bin.bin" : "Bin!",
+  "section.selling_bin.currencies" : "Currencies",
+  "section.selling_bin.sellables" : "Sellables",
+
+  "advancements.selling_bin.first_sale.title" : "First Sale",
+  "advancements.selling_bin.first_sale.description" : "Sell an item in the Selling Bin",
+
+  "selling_bin.configuration.show_price" : "Show Price",
+  "selling_bin.configuration.show_stack_price" : "Show Stack Price",
+  "selling_bin.configuration.only_stack_price" : "Only Stack Price",
+  "selling_bin.configuration.price_currency" : "Price Currency",
+  "selling_bin.configuration.specific_currency" : "Specific Currency",
+  "selling_bin.configuration.show_currency_names" : "Show Currency Names",
+  "selling_bin.configuration.render_items" : "Render Items",
+  "selling_bin.configuration.enum.never" : "Never",
+  "selling_bin.configuration.enum.always" : "Always",
+  "selling_bin.configuration.enum.holding_shift" : "Holding Shift",
+  "selling_bin.configuration.enum.lowest" : "Lowest",
+  "selling_bin.configuration.enum.highest" : "Highest",
+  "selling_bin.configuration.enum.split" : "Split",
+  "selling_bin.configuration.enum.specific" : "Specific",
+  "selling_bin.configuration.enum.value" : "Flat Value",
   "selling_bin.configuration.selling_in_multiplier" : "Selling Bin Multiplier",
+  "selling_bin.configuration.sell_once_a_day" : "Sell Once A Day",
+  "selling_bin.configuration.storage" : "Storage",
+  "selling_bin.configuration.show_planned_sale" : "Show Planned Sale",
 
 
   "emi.category.selling_bin.selling_bin_selling" : "Selling Bin",
@@ -39,14 +64,17 @@
 
 
   "gui.selling_bin.value" : "value",
+  "gui.selling_bin.flat_value" : "%s Value",
   "gui.selling_bin.base_price" : "Price:",
   "gui.selling_bin.processors" : "Processors:",
   "gui.selling_bin.sell" : "Sell",
   "gui.selling_bin.sell_all" : "Sell All",
   "gui.selling_bin.auto_sell" : "Auto-Sell",
+  "gui.selling_bin.storage" : "Stored Items:",
+  "gui.selling_bin.planned_sale" : "Sale Value:",
   "gui.selling_bin.sell_sound" : "Sell Sound",
   "gui.selling_bin.currency_selected" : "Currency:",
-  "gui.selling_bin.currencies" : "Currencies:",
+  "gui.selling_bin.currencies" : "Stored Currency:",
   "gui.selling_bin.highest" : "Highest Possible",
   "gui.selling_bin.card_slot" : "Numismatic Bank Card",
 

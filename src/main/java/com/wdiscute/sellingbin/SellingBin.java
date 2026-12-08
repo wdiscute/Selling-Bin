@@ -7,9 +7,7 @@ import com.wdiscute.sellingbin.registry.*;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -51,7 +49,9 @@ public class SellingBin
         SBBlockEntities.register(modEventBus);
         SBMenuTypes.register(modEventBus);
         SBProcessors.register(modEventBus);
-       // SBItemPredicate.register(modEventBus);
+        SBCreativeModeTab.register(modEventBus);
+        SBCriterionTriggers.register();
+        SBDataAttachments.register(modEventBus);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, SBConfig.SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, SBConfig.SPEC_SERVER);

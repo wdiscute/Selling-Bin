@@ -6,25 +6,18 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
 import net.nikdo53.neobackports.registry.DeferredBlock;
+import net.nikdo53.neobackports.registry.DeferredItem;
 import net.nikdo53.neobackports.registry.DeferredRegisterTyped;
-
-import java.util.function.Supplier;
 
 public interface SBBlocks
 {
     DeferredRegisterTyped.Items ITEMS = DeferredRegisterTyped.createItems(SellingBin.MOD_ID);
     DeferredRegisterTyped.Blocks BLOCKS = DeferredRegisterTyped.createBlocks(SellingBin.MOD_ID);
 
-    DeferredBlock<Block> SELLING_BIN = registerBlock("selling_bin", SellingBinBlock::new);
-
-    private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block)
-    {
-        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-        ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
-        return toReturn;
-    }
+    DeferredBlock<Block> SELLING_BIN = BLOCKS.registerBlock("selling_bin", SellingBinBlock::new);
+    DeferredItem<Item> SELLING_BIN_ITEM = ITEMS.registerItem("selling_bin",
+            (p) -> new BlockItem(SELLING_BIN.get(), p));
 
     static void register(IEventBus eventBus)
     {

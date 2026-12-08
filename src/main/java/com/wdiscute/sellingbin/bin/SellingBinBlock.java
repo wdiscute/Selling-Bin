@@ -1,19 +1,20 @@
 package com.wdiscute.sellingbin.bin;
 
 import com.wdiscute.sellingbin.registry.SBBlockEntities;
+import com.wdiscute.sellingbin.registry.SBBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Vec3i;
-import net.minecraft.network.protocol.game.ServerPacketListener;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.*;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -28,7 +29,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
-import net.nikdo53.neobackports.utils.ItemInteractionResult;
 import net.nikdo53.tinymultiblocklib.block.AbstractMultiBlock;
 import net.nikdo53.tinymultiblocklib.block.IMultiBlock;
 import net.nikdo53.tinymultiblocklib.block.IPreviewableMultiblock;
@@ -39,9 +39,11 @@ import java.util.List;
 public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableMultiblock, WorldlyContainerHolder
 {
 
-    public SellingBinBlock()
+    public SellingBinBlock(BlockBehaviour.Properties properties)
     {
-        super(BlockBehaviour.Properties.of().destroyTime(2)
+        super(properties
+                .noOcclusion()
+                .destroyTime(2)
         );
     }
 
@@ -51,9 +53,42 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
         if (!state.getValue(AbstractMultiBlock.CENTER)) return null;
         return level.isClientSide() ? null : (level0, pos0, state0, blockEntity) ->
         {
-            if(blockEntity instanceof SellingBinBlockEntity sellingBinBlockEntity && sellingBinBlockEntity.instaSell)
+            if(blockEntity instanceof SellingBinBlockEntity sellingBinBlockEntity)
                 sellingBinBlockEntity.tick();
         };
+    }
+
+    @Override
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player)
+    {
+        dropBin(level, pos);
+        super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion)
+    {
+        dropBin(level, pos);
+        super.onBlockExploded(state, level, pos, explosion);
+    }
+
+    //drops the bin with its stored value, storage and items, once per bin
+    private void dropBin(Level level, BlockPos pos)
+    {
+        if (level.isClientSide) return;
+
+        if (level.getBlockEntity(pos) instanceof SellingBinBlockEntity part && level.getBlockEntity(part.getCenter()) instanceof SellingBinBlockEntity centerBin && centerBin.isCenter())
+        {
+            ItemStack itemstack = new ItemStack(SBBlocks.SELLING_BIN.asItem());
+            CompoundTag tag = new CompoundTag();
+            centerBin.saveItemData(tag);
+            BlockItem.setBlockEntityData(itemstack, SBBlockEntities.SELLING_BIN.get(), tag);
+            if (centerBin.name != null) itemstack.setHoverName(centerBin.name);
+
+            ItemEntity itementity = new ItemEntity(level, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, itemstack);
+            itementity.setDefaultPickUpDelay();
+            level.addFreshEntity(itementity);
+        }
     }
 
     @Override
@@ -82,12 +117,6 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
     }
 
     @Override
-    public BlockState getDefaultStateForPreviews(Direction direction)
-    {
-        return IPreviewableMultiblock.super.getDefaultStateForPreviews(direction);
-    }
-
-    @Override
     public RenderShape getMultiblockRenderShape(BlockState state, boolean c)
     {
         return RenderShape.MODEL;
@@ -107,55 +136,21 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
         super.createBlockStateDefinition(builder);
     }
 
-    private void playSound(Level level, BlockPos bp, BlockState state, SoundEvent sound)
-    {
-        Vec3i vec3i = state.getValue(HorizontalDirectionalBlock.FACING).getNormal();
-        double d0 = (double) bp.getX() + 0.5 + (double) vec3i.getX() / 2.0;
-        double d1 = (double) bp.getY() + 0.5 + (double) vec3i.getY() / 2.0;
-        double d2 = (double) bp.getZ() + 0.5 + (double) vec3i.getZ() / 2.0;
-        level.playSound(null, d0, d1, d2, sound, SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
-    }
-
     @Override
-    public ItemInteractionResult useItemOn(ItemStack handStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack)
     {
-        int value = Currency.calculateValueFromSingleStack(handStack, level.getBlockEntity(pos));
-        if (value > 0)
+        super.setPlacedBy(level, pos, state, placer, stack);
+
+        if (stack.hasCustomHoverName() && level.getBlockEntity(IMultiBlock.getCenter(level, pos)) instanceof SellingBinBlockEntity sbbe)
+            sbbe.name = stack.getHoverName();
+
+        if (placer instanceof Player player && level.getBlockEntity(IMultiBlock.getCenter(level, pos)) instanceof SellingBinBlockEntity sbbe)
         {
-            WorldlyContainer container = getContainer(state, level, pos);
-
-            if (container != null)
-            {
-                ItemStack inside = container.getItem(0);
-
-                if (inside.isEmpty())
-                {
-                    container.setItem(0, handStack.copy());
-                    player.setItemInHand(hand, ItemStack.EMPTY);
-
-                    if(!level.isClientSide) playSound(level, pos, state, SoundEvents.ITEM_PICKUP);
-                    return ItemInteractionResult.SUCCESS;
-                }
-                else
-                {
-                    int fitInsideCount = inside.getMaxStackSize();
-                    fitInsideCount -= inside.getCount();
-
-                    int amountTransferring = Math.min(handStack.getCount(), fitInsideCount);
-                    if(inside.isStackable() && ItemStack.isSameItemSameTags(handStack, inside) && fitInsideCount > 0)
-                    {
-                        handStack.shrink(amountTransferring);
-                        inside.grow(amountTransferring);
-                        if(!level.isClientSide) playSound(level, pos, state, SoundEvents.ITEM_PICKUP);
-                        return ItemInteractionResult.SUCCESS;
-                    }
-                }
-
-            }
-
-
+            sbbe.owner = player.getUUID();
+            sbbe.lastSellDay = sbbe.currentDay();
+            sbbe.refreshOwnerProcessors();
+            sbbe.updateToClient();
         }
-        return super.useItemOn(handStack, state, level, pos, player, hand, hitResult);
     }
 
     @Override
@@ -170,7 +165,7 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState)
+    public @Nullable SellingBinBlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState)
     {
         return SBBlockEntities.SELLING_BIN.get().create(blockPos, blockState);
     }

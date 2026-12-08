@@ -1,6 +1,7 @@
 package com.wdiscute.sellingbin.emi;
 
 import com.wdiscute.sellingbin.bin.Currency;
+import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
 import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
 import dev.emi.emi.api.recipe.EmiRecipe;
@@ -82,7 +83,7 @@ public class SellingBinSellingEmiRecipe implements EmiRecipe
     @Override
     public int getDisplayWidth()
     {
-        return 120;
+        return 150;
     }
 
     @Override
@@ -100,15 +101,13 @@ public class SellingBinSellingEmiRecipe implements EmiRecipe
 
         widgets.addSlot(EmiIngredient.of(SellingBinEmiPlugin.currencies.isEmpty() ? List.of(EmiIngredient.of(Ingredient.of(Items.BARRIER))) : SellingBinEmiPlugin.currencies), 45, 2).recipeContext(this);
 
-        widgets.addText(Component.translatable("gui.selling_bin.base_price"), 67, 1, 0x000000, false);
-
         int price = Currency.calculateValueFromSingleStack(new ItemStack(item), Minecraft.getInstance().player);
 
-        widgets.addText(Component.literal(price + " "), 67, 11, 0x000000, false);
+        widgets.add(new CurrencyWidget(67, 2, CurrencyTooltipRenderer.getParts(price)));
 
-        widgets.add(new HoverTextWidget(108, 13, 10, 10, description));
+        widgets.add(new HoverTextWidget(138, 6, 10, 10, description));
 
         if (itemValue.processors().stream().anyMatch(AbstractProcessor::showDescriptionOnEmi))
-            widgets.addText(Component.literal("[!]"), 111, 15, 0x880000, false);
+            widgets.addText(Component.literal("[!]"), 141, 8, 0x880000, false);
     }
 }

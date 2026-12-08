@@ -1,6 +1,7 @@
 package com.wdiscute.sellingbin.jei;
 
 import com.wdiscute.sellingbin.SellingBin;
+import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
 import com.wdiscute.sellingbin.registry.SBBlocks;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -29,7 +30,7 @@ public class SellingBinSellingJeiRecipe extends AbstractRecipeCategory<SellingBi
                 Recipe.TYPE,
                 Component.translatable("emi.category.selling_bin.selling_bin_selling"),
                 guiHelper.createDrawableItemLike(SBBlocks.SELLING_BIN),
-                SellingBinJeiPlugin.sellables.isEmpty() ? 350 : 120,
+                SellingBinJeiPlugin.sellables.isEmpty() ? 350 : 150,
                 SellingBinJeiPlugin.sellables.isEmpty() ? 100 : 20
         );
     }
@@ -61,14 +62,13 @@ public class SellingBinSellingJeiRecipe extends AbstractRecipeCategory<SellingBi
         guiGraphics.blit(SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 18, 18, 0, 0, 18, 18, 18, 18);
         guiGraphics.blit(SellingBinJeiPlugin.SLOT_BACKGROUND, 44, 1, 18, 18, 0, 0, 18, 18, 18, 18);
 
-        guiGraphics.drawString(font, Component.translatable("gui.selling_bin.base_price"), 67, 1, 0x000000, false);
-        guiGraphics.drawString(font, Component.literal(recipe.price + " "), 67, 11, 0x000000, false);
+        CurrencyTooltipRenderer.renderParts(guiGraphics, font, CurrencyTooltipRenderer.getParts(recipe.price), 67, 2, 0x000000, false);
 
-        if (mouseX > 110 && mouseX < 120 && mouseY > 11 && mouseY < 21)
+        if (mouseX > 140 && mouseX < 150 && mouseY > 4 && mouseY < 14)
             guiGraphics.renderTooltip(font, recipe.comps, Optional.empty(), (int) mouseX, (int) mouseY);
 
         if (!recipe.comps.isEmpty())
-            guiGraphics.drawString(font, Component.literal("[!]"), 111, 13, 0x880000, false);
+            guiGraphics.drawString(font, Component.literal("[!]"), 141, 6, 0x880000, false);
     }
 
     @Override

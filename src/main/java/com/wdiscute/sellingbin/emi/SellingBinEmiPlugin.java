@@ -13,7 +13,6 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -62,6 +61,9 @@ public class SellingBinEmiPlugin implements EmiPlugin
             if (currency.equals(Currency.EMPTY)) return;
             currencies.add(EmiIngredient.of(Ingredient.of(currency.item())));
             registry.addRecipe(new SellingBinCurrencyEmiRecipe(currency));
+
+            //currency opens the currencies tab
+            registry.addWorkstation(SELLING_BIN_CURRENCIES_CATEGORY, EmiStack.of(currency.item()));
         });
 
         if (currencies.isEmpty() || currencies.get(0).isEmpty())

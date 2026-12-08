@@ -21,27 +21,19 @@ public class SellingBinResultSlot extends Slot
     public void setChanged()
     {
         super.setChanged();
-        menu.be.forceUpdate();
-    }
-
-    @Override
-    public boolean mayPickup(Player player)
-    {
-        if(isServer) menu.be.update();
-        return true;
+        menu.be.update();
     }
 
     @Override
     public void onTake(Player player, ItemStack stack)
     {
         super.onTake(player, stack);
-        if(isServer) menu.be.forceUpdate();
+        if(isServer) menu.be.update();
     }
 
     @Override
     public boolean mayPlace(ItemStack stack)
     {
-        if(isServer) menu.be.update();
         return false;
     }
 }

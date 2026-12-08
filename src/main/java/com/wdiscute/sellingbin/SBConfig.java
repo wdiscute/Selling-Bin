@@ -1,17 +1,51 @@
 package com.wdiscute.sellingbin;
 
-
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 public class SBConfig
 {
     private static final ForgeConfigSpec.Builder BUILDER_CLIENT = new ForgeConfigSpec.Builder();
 
-    public static final ForgeConfigSpec.BooleanValue ALWAYS_SHOW_SELLING_BIN_PRICE = BUILDER_CLIENT
-            .comment("Always shows the selling bin price of the item hovered instead of only when holding shift")
-            .translation("selling_bin.configuration.always_show_selling_bin_price")
-            .define("always_show_selling_bin_price", false);
+    public static final ForgeConfigSpec.EnumValue<ShowMode> SHOW_PRICE = BUILDER_CLIENT
+            .comment("When to show the selling bin price of the item hovered")
+            .translation("selling_bin.configuration.show_price")
+            .defineEnum("show_price", ShowMode.HOLDING_SHIFT);
 
+    public static final ForgeConfigSpec.EnumValue<ShowMode> SHOW_STACK_PRICE = BUILDER_CLIENT
+            .comment("When to show the selling bin price of the whole stack hovered")
+            .translation("selling_bin.configuration.show_stack_price")
+            .defineEnum("show_stack_price", ShowMode.HOLDING_SHIFT);
+
+    public static final ForgeConfigSpec.BooleanValue ONLY_STACK_PRICE = BUILDER_CLIENT
+            .comment("Shows only the price of the whole stack when the stack price is shown")
+            .translation("selling_bin.configuration.only_stack_price")
+            .define("only_stack_price", false);
+
+    public static final ForgeConfigSpec.EnumValue<PriceCurrency> PRICE_CURRENCY = BUILDER_CLIENT
+            .comment("Which currency prices are shown in, SPLIT shows whole amounts of each currency, like 1 emerald block and 4 emeralds, VALUE shows the flat value with no currency")
+            .translation("selling_bin.configuration.price_currency")
+            .defineEnum("price_currency", PriceCurrency.HIGHEST);
+
+    public static final ForgeConfigSpec.ConfigValue<String> SPECIFIC_CURRENCY = BUILDER_CLIENT
+            .comment("Item id of the currency prices are shown in when Price Currency is SPECIFIC, falls back to the highest if it isn't a currency")
+            .translation("selling_bin.configuration.specific_currency")
+            .define("specific_currency", "minecraft:emerald");
+
+    public static final ForgeConfigSpec.BooleanValue SHOW_CURRENCY_NAMES = BUILDER_CLIENT
+            .comment("Shows the currency name next to its icon and amount")
+            .translation("selling_bin.configuration.show_currency_names")
+            .define("show_currency_names", false);
+
+    public static final ForgeConfigSpec.BooleanValue SHOW_PLANNED_SALE = BUILDER_CLIENT
+            .comment("Shows how much the stored items will sell for when hovering the arrow")
+            .translation("selling_bin.configuration.show_planned_sale")
+            .define("show_planned_sale", true);
+
+    public static final ForgeConfigSpec.BooleanValue RENDER_ITEMS = BUILDER_CLIENT
+            .comment("Renders the items inside selling bins")
+            .translation("selling_bin.configuration.render_items")
+            .define("render_items", true);
 
     static final ForgeConfigSpec SPEC = BUILDER_CLIENT.build();
 
@@ -22,5 +56,38 @@ public class SBConfig
             .translation("selling_bin.configuration.selling_in_multiplier")
             .defineInRange("selling_bin_multiplier", 1d, 0d, 9999999d);
 
+    public static final ForgeConfigSpec.BooleanValue SELL_ONCE_A_DAY = BUILDER_SERVER
+            .comment("Selling bins store items and sell them all at the start of each day, sell buttons and auto sell are disabled")
+            .translation("selling_bin.configuration.sell_once_a_day")
+            .define("sell_once_a_day", false);
+
+    public static final ForgeConfigSpec.IntValue STORAGE = BUILDER_SERVER
+            .comment("How many items a selling bin can store, counted in items, not stacks")
+            .translation("selling_bin.configuration.storage")
+            .defineInRange("storage", 1728, 0, Integer.MAX_VALUE);
+
     static final ForgeConfigSpec SPEC_SERVER = BUILDER_SERVER.build();
+
+    public enum PriceCurrency
+    {
+        LOWEST,
+        HIGHEST,
+        SPLIT,
+        SPECIFIC,
+        VALUE
+    }
+
+    public enum ShowMode
+    {
+        NEVER,
+        ALWAYS,
+        HOLDING_SHIFT;
+
+        public boolean shouldShow()
+        {
+            if (this == ALWAYS) return true;
+            if (this == HOLDING_SHIFT) return Screen.hasShiftDown();
+            return false;
+        }
+    }
 }

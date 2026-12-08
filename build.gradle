@@ -60,7 +60,7 @@ repositories {
     }
 
     maven {
-        url = 'https://nikdo53.github.io/NeoBackports'
+        url = 'https://nikdo53.github.io'
     }
 }
 
@@ -72,6 +72,12 @@ dependencies {
     jarJar(modImplementation("net.nikdo53:NeoBackports:${neobackports_version}"))
     interfaceInjectionData("net.nikdo53:NeoBackports:${neobackports_version}")
 
+    //wdutils
+    jarJar(modImplementation("com.wdiscute:wdUtils:3.0-FORGE-1.20.1"))
+
+    //fancy tab sections
+    jarJar(modImplementation("maven.modrinth:fancytabsections:6.2.3-FORGE-1.20.1"))
+
     //EMI
     modCompileOnly "dev.emi:emi-forge:${emi_version}:api"
     modRuntimeOnly "dev.emi:emi-forge:${emi_version}"
@@ -79,7 +85,7 @@ dependencies {
     //JEI
     modCompileOnly("mezz.jei:jei-${mc_version}-forge-api:${jei_version}")
     modCompileOnlyApi("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
-    //runtimeOnly("mezz.jei:jei-${mc_version}-neoforge:${jei_version}")
+    runtimeOnly("mezz.jei:jei-${mc_version}-forge-api:${jei_version}")
 
     //quality foods compat
     modCompileOnly("maven.modrinth:quality-food:2.3.0-1.20.1")
