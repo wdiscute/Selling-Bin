@@ -53,7 +53,7 @@ repositories {
 dependencies {
 
     //tiny multiblock lib
-    jarJar(implementation("net.nikdo53:tiny-multiblock-lib-neoforge-26.3:4.0.1"))
+    jarJar(implementation("net.nikdo53:tiny-multiblock-lib-neoforge-26.4:4.0.1"))
 
     //wdutils
     jarJar(implementation("com.wdiscute:wdUtils:3.1-NEOFORGE-26.4"))
@@ -63,7 +63,7 @@ dependencies {
 
     //JEI
     compileOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
-    runtimeOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
+    //runtimeOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
 }
 
 base {
