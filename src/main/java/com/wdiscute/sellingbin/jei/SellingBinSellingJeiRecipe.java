@@ -1,6 +1,7 @@
 package com.wdiscute.sellingbin.jei;
 
 import com.wdiscute.sellingbin.SellingBin;
+import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
 import com.wdiscute.sellingbin.registry.SBBlocks;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -36,7 +37,7 @@ public class SellingBinSellingJeiRecipe extends AbstractRecipeCategory<SellingBi
                 Recipe.TYPE,
                 Component.translatable("emi.category.selling_bin.selling_bin_selling"),
                 guiHelper.createDrawableItemLike(SBBlocks.SELLING_BIN),
-                SellingBinJeiPlugin.sellables.isEmpty() ? 350 : 120,
+                SellingBinJeiPlugin.sellables.isEmpty() ? 350 : 150,
                 SellingBinJeiPlugin.sellables.isEmpty() ? 100 : 20
         );
     }
@@ -68,14 +69,13 @@ public class SellingBinSellingJeiRecipe extends AbstractRecipeCategory<SellingBi
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 4, 1, 0, 0, 18, 18, 18, 18, 18, 18);
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SellingBinJeiPlugin.SLOT_BACKGROUND, 44, 1, 0, 0, 18, 18, 18, 18, 18, 18);
 
-        guiGraphics.text(font, Component.translatable("gui.selling_bin.base_price"), 67, 1, 0xff000000, false);
-        guiGraphics.text(font, Component.literal(recipe.price + " "), 67, 11, 0xff000000, false);
+        CurrencyTooltipRenderer.renderParts(guiGraphics, font, CurrencyTooltipRenderer.getParts(recipe.price), 67, 2, 0xff000000, false);
 
-        if (mouseX > 110 && mouseX < 120 && mouseY > 11 && mouseY < 21)
+        if (mouseX > 140 && mouseX < 150 && mouseY > 4 && mouseY < 14)
             renderTooltip(guiGraphics, recipe.comps, (int) mouseX, (int) mouseY);
 
         if (!recipe.comps.isEmpty())
-            guiGraphics.text(font, Component.literal("[!]"), 111, 13, 0xff880000, false);
+            guiGraphics.text(font, Component.literal("[!]"), 141, 6, 0xff880000, false);
     }
 
     public void renderTooltip(GuiGraphicsExtractor guiGraphics, List<Component> components, int mouseX, int mouseY)

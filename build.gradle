@@ -36,20 +36,29 @@ repositories {
     maven {
         url = "https://maven.blamejared.com/"
     }
+
+    //Kaupen
+    maven {
+        name = "Kaupenjoe"
+        url = "https://maven.kaupenjoe.net/releases"
+    }
 }
 
 dependencies {
 
     //tiny multiblock lib
-    jarJar(implementation("maven.modrinth:tiny-multiblock-lib:neo-26.2-4.0.0"))
+    jarJar(implementation("maven.modrinth:tiny-multiblock-lib:lIMP1v5v"))
+
+    //wdutils
+    jarJar(implementation("com.wdiscute:wdUtils:3.0-NEOFORGE-26.2"))
 
     //FTS
     jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.2"))
     //jarJar(implementation("net.mcexpanded:Fancy-Tabs-Neo:6.2-NEOFORGE-26.1.2"))
 
     //JEI
-    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:30.30.0.204")
-    //runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:30.48.0.244")
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:30.48.0.244")
 }
 
 base {

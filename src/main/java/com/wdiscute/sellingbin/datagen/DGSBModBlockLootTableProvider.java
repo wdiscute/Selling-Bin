@@ -45,7 +45,8 @@ public class DGSBModBlockLootTableProvider extends BlockLootSubProvider
                                         .include(DataComponents.CONTAINER)
                                         .include(DataComponents.LOCK)
                                         .include(DataComponents.CONTAINER_LOOT)
-                                        .include(SBDataComponents.STORED_VALUE.get()
+                                        .include(SBDataComponents.STORED_VALUE.get())
+                                        .include(SBDataComponents.STORAGE.get()
                                         )))
                 ));
 
