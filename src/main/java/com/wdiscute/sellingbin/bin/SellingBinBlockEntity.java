@@ -16,6 +16,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.protocol.Packet;
@@ -481,6 +482,12 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     public Component getDisplayName()
     {
         return Component.empty();
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer)
+    {
+        buffer.writeBlockPos(getBlockPos());
     }
 
     public void updateToClient()

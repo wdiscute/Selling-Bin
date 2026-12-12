@@ -15,6 +15,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 import java.util.Collections;
 import java.util.List;
@@ -25,35 +26,31 @@ import java.util.concurrent.CompletableFuture;
 public class SBDataGenerators
 {
     @SubscribeEvent
+    public static void gatherData(GatherDataRegistryEntriesEvent event)
+    {
+        //block loot table
+        event.add(Registries.LOOT_TABLE,
+                new LootTableProvider(
+                        Set.of(),
+                        List.of(
+                                new LootTableProvider.SubProviderEntry(DGSBModBlockLootTableProvider::new, LootContextParamSets.BLOCK)
+                        )
+                ));
+
+        //recipes
+        event.add(DGSBRecipeProvider.create());
+
+        //advancements
+        event.add(Registries.ADVANCEMENT, new AdvancementProvider(List.of(DGSBAdvancementProvider::new)));
+    }
+
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event)
     {
-        RegistrySetBuilder registry = new RegistrySetBuilder()
-                .add(
-                        Registries.LOOT_TABLE,
-                        new LootTableProvider(
-                                Set.of(),
-                                List.of(
-                                        new LootTableProvider.SubProviderEntry(DGSBModBlockLootTableProvider::new, LootContextParamSets.BLOCK)
-                                )
-                        )
-                )
-                .add(
-                        DGSBRecipeProvider.create()
-                )
-                .add(
-                        Registries.ADVANCEMENT,
-                        new AdvancementProvider(List.of(DGSBAdvancementProvider::new))
-                );
-
-
         //block tags
-        event.getGenerator().addProvider(true, new DGSBBlocksTagsProvider(
-                event.getDefaultPackGenerator().getPackOutput(),
-                event.getReloadableLookupProvider()));
+        event.addProvider(DGSBBlocksTagsProvider::new);
 
         //data map - not ran on 26+
-        //gen.addProvider(true, new DGSBDataMapsProvider(output, lookupProvider));
-
-        event.getDefaultPackGenerator().createReloadableRegistryObjects(registry);
+        //event.addProvider(DGSBDataMapsProvider::new);
     }
 }

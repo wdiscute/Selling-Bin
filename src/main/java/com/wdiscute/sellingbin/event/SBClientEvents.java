@@ -12,18 +12,18 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 @EventBusSubscriber(modid = SellingBin.MOD_ID, value = Dist.CLIENT)
 public class SBClientEvents
 {
     public static void register(IEventBus eventBus)
     {
-        DeferredClientRegister.MenuScreen screens = new DeferredClientRegister.MenuScreen(SellingBin.MOD_ID);
+        DependentDeferredRegister.MenuScreen screens = DependentDeferredRegister.createMenuScreens(SellingBin.MOD_ID);
         screens.registerScreen(SBMenuTypes.SELLING_BIN_MENU, SellingBinScreen::new);
         screens.register(eventBus);
 
-        DeferredClientRegister.BlockEntityRenderers blockEntityRenderers = new DeferredClientRegister.BlockEntityRenderers(SellingBin.MOD_ID);
+        DependentDeferredRegister.BlockEntityRenderers blockEntityRenderers = DependentDeferredRegister.createBlockEntityRenderers(SellingBin.MOD_ID);
         blockEntityRenderers.registerRenderer(SBBlockEntities.SELLING_BIN, SellingBinRenderer::new);
         blockEntityRenderers.register(eventBus);
     }

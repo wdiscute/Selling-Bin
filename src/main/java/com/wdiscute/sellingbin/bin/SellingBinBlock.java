@@ -120,7 +120,7 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
         BlockPos center = IMultiBlock.getCenter(level, pos);
         if (level.getBlockEntity(center) instanceof SellingBinBlockEntity sbbe && !level.isClientSide())
         {
-            player.openMenu(sbbe, center);
+            player.openMenu(sbbe);
         }
         return InteractionResult.SUCCESS;
     }
