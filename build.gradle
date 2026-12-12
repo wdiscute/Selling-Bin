@@ -62,8 +62,8 @@ dependencies {
     jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.4"))
 
     //JEI
-    compileOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
-    //runtimeOnly "mezz.jei:jei-26.3-neoforge:31.25.0.136"
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.2.0.2"
+    runtimeOnly "mezz.jei:jei-26.4-neoforge:32.2.0.2"
 }
 
 base {

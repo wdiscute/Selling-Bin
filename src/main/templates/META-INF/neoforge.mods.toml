@@ -22,6 +22,9 @@ Redeix - Selling Bin model
 Nikdo53 - Tiny Multiblock Lib
 '''
 
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.selling_bin]] #optional
 modId="neoforge" #mandatory
 type="required" #mandatory

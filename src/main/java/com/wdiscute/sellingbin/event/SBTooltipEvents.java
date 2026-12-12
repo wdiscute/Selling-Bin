@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
+import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = SellingBin.MOD_ID, value = Dist.CLIENT)
 public class SBTooltipEvents
@@ -18,18 +19,22 @@ public class SBTooltipEvents
     @SubscribeEvent
     public static void tooltipEvent(RenderTooltipEvent.GatherComponents event)
     {
-        ItemStack stack = event.getItemStack();
+        CurrencyTooltip tooltip = getTooltip(event.getItemStack());
 
-        //selling bin info
-        if (SBConfig.SHOW_PRICE.get().shouldShow())
-        {
-            int value = Currency.calculateValueFromSingleStack(stack, Minecraft.getInstance().player);
+        if (tooltip != null)
+            event.getTooltipElements().add(1, Either.right(tooltip));
+    }
 
-            //stack price
-            int count = SBConfig.SHOW_STACK_PRICE.get().shouldShow() ? stack.getCount() : 1;
+    //selling bin info, or null when it shouldn't show
+    public static @Nullable CurrencyTooltip getTooltip(ItemStack stack)
+    {
+        if (!SBConfig.SHOW_PRICE.get().shouldShow()) return null;
 
-            if (value > 0 && !Currency.getHighestCurrency(value).equals(Currency.EMPTY))
-                event.getTooltipElements().add(1, Either.right(new CurrencyTooltip(value, count)));
-        }
+        int value = Currency.calculateValueFromSingleStack(stack, Minecraft.getInstance().player);
+        if (value <= 0 || Currency.getHighestCurrency(value).equals(Currency.EMPTY)) return null;
+
+        //stack price
+        int count = SBConfig.SHOW_STACK_PRICE.get().shouldShow() ? stack.getCount() : 1;
+        return new CurrencyTooltip(value, count);
     }
 }
