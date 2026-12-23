@@ -41,26 +41,14 @@ repositories {
         url = "https://api.modrinth.com/maven"
     }
 
-    //tyson the ember
-    repositories {
-        maven { url = 'https://maven.tysontheember.dev' }
-    }
-
-    repositories {
-        exclusiveContent {
-            forRepository {
-                maven {
-                    url "https://cursemaven.com"
-                }
-            }
-            filter {
-                includeGroup "curse.maven"
-            }
-        }
-    }
-
     maven {
         url = 'https://nikdo53.github.io'
+    }
+
+    //Kaupen
+    maven {
+        name = "Kaupenjoe"
+        url = "https://maven.kaupenjoe.net/releases"
     }
 }
 
