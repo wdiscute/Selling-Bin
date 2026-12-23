@@ -1,9 +1,11 @@
 package com.wdiscute.sellingbin;
 
 import com.mojang.logging.LogUtils;
+import com.wdiscute.sellingbin.bin.PriceTooltipDisplay;
 import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.processors.SBProcessors;
 import com.wdiscute.sellingbin.registry.*;
+import com.wdiscute.utils.Utils;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -12,8 +14,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 import org.slf4j.Logger;
 
@@ -58,14 +58,15 @@ public class SellingBin
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, SBConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.SYNCED, SBConfig.SPEC_SERVER);
+        Utils.registerConfigScreen(0xff8dc53b);
     }
 
     @Mod(value = SellingBin.MOD_ID, dist = Dist.CLIENT)
     public static class Client
     {
-        public Client(ModContainer modContainer)
+        public Client()
         {
-            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+            new PriceTooltipDisplay(SBConfig.SPEC);
         }
     }
 }
