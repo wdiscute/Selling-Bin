@@ -18,6 +18,9 @@ public class SBTooltipEvents
     @SubscribeEvent
     public static void tooltipEvent(RenderTooltipEvent.GatherComponents event)
     {
+        //outside a world
+        if (Minecraft.getInstance().level == null) return;
+
         ItemStack stack = event.getItemStack();
 
         //selling bin info

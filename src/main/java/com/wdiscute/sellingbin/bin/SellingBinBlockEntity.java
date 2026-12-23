@@ -7,6 +7,7 @@ import com.wdiscute.sellingbin.compat.NumismaticsCompat;
 import com.wdiscute.sellingbin.event.SellingBinSellEvent;
 import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.registry.SBBlockEntities;
+import com.wdiscute.sellingbin.registry.SBBlocks;
 import com.wdiscute.sellingbin.registry.SBCriterionTriggers;
 import com.wdiscute.sellingbin.registry.SBDataMaps;
 import com.wdiscute.utils.ValueHelper;
@@ -30,6 +31,7 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -366,6 +368,17 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
 
         //save items (from ShulkerBoxBlockEntity)
         ContainerHelper.saveAllItems(tag, this.itemStacks, false);
+    }
+
+    //the bin as an item, with its stored value, storage, items and name
+    public ItemStack toItem()
+    {
+        ItemStack stack = new ItemStack(SBBlocks.SELLING_BIN.asItem());
+        CompoundTag tag = new CompoundTag();
+        saveItemData(tag);
+        BlockItem.setBlockEntityData(stack, SBBlockEntities.SELLING_BIN.get(), tag);
+        if (name != null) stack.setHoverName(name);
+        return stack;
     }
 
     @Override

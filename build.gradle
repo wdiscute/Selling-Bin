@@ -73,10 +73,10 @@ dependencies {
     interfaceInjectionData("net.nikdo53:NeoBackports:${neobackports_version}")
 
     //wdutils
-    jarJar(modImplementation("com.wdiscute:wdUtils:3.0-FORGE-1.20.1"))
+    jarJar(modImplementation("com.wdiscute:wdUtils:3.8-FORGE-1.20.1"))
 
     //fancy tab sections
-    jarJar(modImplementation("maven.modrinth:fancytabsections:6.2.3-FORGE-1.20.1"))
+    jarJar(modImplementation("maven.modrinth:fancytabsections:7.0-FORGE-1.20.1"))
 
     //EMI
     modCompileOnly "dev.emi:emi-forge:${emi_version}:api"
@@ -187,6 +187,14 @@ legacyForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+    }
+}
+
+// Wipe the datagen cache before every runData so every file is always rewritten.
+tasks.matching { it.name == 'runData' }.configureEach {
+    def datagenCache = file('src/generated/resources/.cache')
+    doFirst {
+        datagenCache.deleteDir()
     }
 }
 

@@ -1,9 +1,11 @@
 package com.wdiscute.sellingbin;
 
 import com.mojang.logging.LogUtils;
+import com.wdiscute.sellingbin.bin.PriceTooltipDisplay;
 import com.wdiscute.sellingbin.processors.AbstractProcessor;
 import com.wdiscute.sellingbin.processors.SBProcessors;
 import com.wdiscute.sellingbin.registry.*;
+import com.wdiscute.utils.Utils;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -12,6 +14,7 @@ import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.IForgeRegistry;
 import org.slf4j.Logger;
 
@@ -55,5 +58,10 @@ public class SellingBin
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, SBConfig.SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, SBConfig.SPEC_SERVER);
+        Utils.registerConfigScreen(0xff8dc53b);
+
+        //config screen preview
+        if (FMLEnvironment.dist.isClient())
+            new PriceTooltipDisplay(SBConfig.SPEC);
     }
 }

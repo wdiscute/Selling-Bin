@@ -1,16 +1,13 @@
 package com.wdiscute.sellingbin.bin;
 
 import com.wdiscute.sellingbin.registry.SBBlockEntities;
-import com.wdiscute.sellingbin.registry.SBBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -20,6 +17,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -44,6 +42,7 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
         super(properties
                 .noOcclusion()
                 .destroyTime(2)
+                .sound(SoundType.WOOD)
         );
     }
 
@@ -79,12 +78,7 @@ public class SellingBinBlock extends AbstractMultiBlock implements IPreviewableM
 
         if (level.getBlockEntity(pos) instanceof SellingBinBlockEntity part && level.getBlockEntity(part.getCenter()) instanceof SellingBinBlockEntity centerBin && centerBin.isCenter())
         {
-            ItemStack itemstack = new ItemStack(SBBlocks.SELLING_BIN.asItem());
-            CompoundTag tag = new CompoundTag();
-            centerBin.saveItemData(tag);
-            BlockItem.setBlockEntityData(itemstack, SBBlockEntities.SELLING_BIN.get(), tag);
-            if (centerBin.name != null) itemstack.setHoverName(centerBin.name);
-
+            ItemStack itemstack = centerBin.toItem();
             ItemEntity itementity = new ItemEntity(level, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, itemstack);
             itementity.setDefaultPickUpDelay();
             level.addFreshEntity(itementity);
