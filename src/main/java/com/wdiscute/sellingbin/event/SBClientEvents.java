@@ -2,6 +2,7 @@ package com.wdiscute.sellingbin.event;
 
 import com.wdiscute.sellingbin.registry.SBBlockEntities;
 import com.wdiscute.sellingbin.registry.SBMenuTypes;
+import com.wdiscute.sellingbin.SBConfig;
 import com.wdiscute.sellingbin.SellingBin;
 import com.wdiscute.sellingbin.bin.CurrencyTooltip;
 import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
@@ -31,6 +32,10 @@ public class SBClientEvents
     @SubscribeEvent
     public static void registerTooltips(RegisterClientTooltipComponentFactoriesEvent event)
     {
-        event.register(CurrencyTooltip.class, CurrencyTooltipRenderer::new);
+        event.register(CurrencyTooltip.class, o -> new CurrencyTooltipRenderer(o,
+                SBConfig.ONLY_STACK_PRICE.get(),
+                SBConfig.SHOW_CURRENCY_NAMES.get(),
+                SBConfig.PRICE_CURRENCY.get(),
+                SBConfig.SPECIFIC_CURRENCY.get().toItem()));
     }
 }

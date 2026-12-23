@@ -1,7 +1,6 @@
 package com.wdiscute.sellingbin.mixin;
 
 import com.wdiscute.sellingbin.bin.CurrencyTooltip;
-import com.wdiscute.sellingbin.bin.CurrencyTooltipRenderer;
 import com.wdiscute.sellingbin.event.SBTooltipEvents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -31,7 +30,7 @@ public abstract class GuiGraphicsExtractorMixin
 
         CurrencyTooltip tooltip = SBTooltipEvents.getTooltip(tooltipStack);
         if (tooltip != null)
-            lines.add(1, new CurrencyTooltipRenderer(tooltip));
+            lines.add(1, ClientTooltipComponent.create(tooltip));
 
         return lines;
     }

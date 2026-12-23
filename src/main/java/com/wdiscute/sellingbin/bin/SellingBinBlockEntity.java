@@ -519,6 +519,14 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     protected void collectImplicitComponents(DataComponentMap.Builder components)
     {
         super.collectImplicitComponents(components);
+
+        //second half copies the main half's components
+        if (!isCenter() && level.getBlockEntity(getCenter()) instanceof SellingBinBlockEntity center)
+        {
+            components.addAll(center.collectComponents());
+            return;
+        }
+
         if (!name.equals(Component.empty()))
             components.set(DataComponents.CUSTOM_NAME, this.name);
         components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
@@ -541,6 +549,11 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     public void removeComponentsFromTag(ValueOutput output)
     {
         super.removeComponentsFromTag(output);
+
+        //second half copies the main half's data
+        if (!isCenter() && level.getBlockEntity(getCenter()) instanceof SellingBinBlockEntity center)
+            center.saveCustomOnly(output);
+
         output.discard("offset");
         output.discard("placed");
     }
