@@ -28,6 +28,9 @@ public class SBTooltipEvents
     //selling bin info, or null when it shouldn't show
     public static @Nullable CurrencyTooltip getTooltip(ItemStack stack)
     {
+        //outside a world
+        if (Minecraft.getInstance().level == null) return null;
+
         if (!SBConfig.SHOW_PRICE.get().shouldShow()) return null;
 
         int value = Currency.calculateValueFromSingleStack(stack, Minecraft.getInstance().player);
