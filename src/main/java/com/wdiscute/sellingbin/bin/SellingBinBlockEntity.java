@@ -536,6 +536,15 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         this.name = components.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty());
     }
 
+    //removes the multiblock data from the ctrl + picked item
+    @Override
+    public void removeComponentsFromTag(ValueOutput output)
+    {
+        super.removeComponentsFromTag(output);
+        output.discard("offset");
+        output.discard("placed");
+    }
+
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state)
     {
