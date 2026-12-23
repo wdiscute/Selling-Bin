@@ -1,6 +1,5 @@
 package com.wdiscute.sellingbin.datagen;
 
-import com.wdiscute.sellingbin.SellingBin;
 import com.wdiscute.sellingbin.registry.SBBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -13,7 +12,7 @@ public class DGSBBlocksTagsProvider extends BlockTagsProvider
 {
     public DGSBBlocksTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, SellingBin.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
