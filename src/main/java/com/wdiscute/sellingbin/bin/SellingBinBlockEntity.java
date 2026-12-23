@@ -512,6 +512,14 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
     protected void collectImplicitComponents(DataComponentMap.Builder components)
     {
         super.collectImplicitComponents(components);
+
+        //second half copies the main half's components
+        if (!isCenter() && level.getBlockEntity(getCenter()) instanceof SellingBinBlockEntity center)
+        {
+            components.addAll(center.collectComponents());
+            return;
+        }
+
         if (!name.equals(Component.empty()))
             components.set(DataComponents.CUSTOM_NAME, this.name);
         components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
@@ -527,6 +535,20 @@ public class SellingBinBlockEntity extends AbstractMultiBlockEntity implements W
         storedValue = components.getOrDefault(SBDataComponents.STORED_VALUE, 0);
         storage = new ArrayList<>(components.getOrDefault(SBDataComponents.STORAGE, List.<MaybeStack>of()).stream().map(MaybeStack::toStack).filter(o -> !o.isEmpty()).toList());
         this.name = components.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty());
+    }
+
+    //removes the multiblock data from the ctrl + picked item
+    @Override
+    public void removeComponentsFromTag(ValueOutput output)
+    {
+        super.removeComponentsFromTag(output);
+
+        //second half copies the main half's data
+        if (!isCenter() && level.getBlockEntity(getCenter()) instanceof SellingBinBlockEntity center)
+            center.saveCustomOnly(output);
+
+        output.discard("offset");
+        output.discard("placed");
     }
 
     @Override

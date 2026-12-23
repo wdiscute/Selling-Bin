@@ -10,7 +10,6 @@
       "translate": "advancements.selling_bin.first_sale.description"
     },
     "icon": {
-      "count": 1,
       "id": "selling_bin:selling_bin"
     },
     "title": {

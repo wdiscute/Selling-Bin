@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -18,44 +19,44 @@ public class CurrencyTooltipRenderer implements ClientTooltipComponent
     public List<Part> single;
     public List<Part> total = List.of();
 
-    public CurrencyTooltipRenderer(CurrencyTooltip tooltip)
+    public CurrencyTooltipRenderer(CurrencyTooltip tooltip, boolean onlyStackPrice, boolean names, SBConfig.PriceCurrency priceCurrency, Item specificCurrency)
     {
         //only the whole stack
-        if (SBConfig.ONLY_STACK_PRICE.get() && tooltip.count() > 1)
+        if (onlyStackPrice && tooltip.count() > 1)
         {
-            single = getParts(tooltip.value() * tooltip.count());
+            single = getParts(tooltip.value() * tooltip.count(), names, priceCurrency, specificCurrency);
             return;
         }
 
         //one item
-        single = getParts(tooltip.value());
+        single = getParts(tooltip.value(), names, priceCurrency, specificCurrency);
 
         //whole stack
         if (tooltip.count() > 1)
-            total = getParts(tooltip.value() * tooltip.count());
+            total = getParts(tooltip.value() * tooltip.count(), names, priceCurrency, specificCurrency);
     }
 
     public static List<Part> getParts(int value)
     {
-        return getParts(value, SBConfig.SHOW_CURRENCY_NAMES.get());
+        return getParts(value, SBConfig.SHOW_CURRENCY_NAMES.get(), SBConfig.PRICE_CURRENCY.get(), SBConfig.SPECIFIC_CURRENCY.get().toItem());
     }
 
     //icon and text for each currency the value is shown in
-    public static List<Part> getParts(int value, boolean names)
+    public static List<Part> getParts(int value, boolean names, SBConfig.PriceCurrency priceCurrency, Item specificCurrency)
     {
         List<Part> parts = new ArrayList<>();
 
         //flat value
-        if (SBConfig.PRICE_CURRENCY.get() == SBConfig.PriceCurrency.VALUE)
+        if (priceCurrency == SBConfig.PriceCurrency.VALUE)
         {
             parts.add(new Part(ItemStack.EMPTY, Component.translatable("gui.selling_bin.flat_value", value).getString()));
             return parts;
         }
 
         //one currency
-        if (SBConfig.PRICE_CURRENCY.get() != SBConfig.PriceCurrency.SPLIT)
+        if (priceCurrency != SBConfig.PriceCurrency.SPLIT)
         {
-            Currency tooltipCurrency = Currency.getTooltipCurrency(value);
+            Currency tooltipCurrency = Currency.getTooltipCurrency(value, priceCurrency, specificCurrency);
             parts.add(new Part(new ItemStack(tooltipCurrency.item()), getText(value, tooltipCurrency, names)));
             return parts;
         }
@@ -104,7 +105,7 @@ public class CurrencyTooltipRenderer implements ClientTooltipComponent
             return List.of(new Part(new ItemStack(lower.item()), getText(currency.value(), lower, true)));
         }
 
-        return getParts(currency.value(), true);
+        return getParts(currency.value(), true, SBConfig.PRICE_CURRENCY.get(), SBConfig.SPECIFIC_CURRENCY.get().toItem());
     }
 
     //amount, plus the currency name

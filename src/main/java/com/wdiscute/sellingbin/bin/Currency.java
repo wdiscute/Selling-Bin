@@ -111,15 +111,15 @@ public record Currency(Item item, int value)
     }
 
     //currency to show the value in on tooltips
-    public static Currency getTooltipCurrency(int value)
+    public static Currency getTooltipCurrency(int value, SBConfig.PriceCurrency priceCurrency, Item specificCurrency)
     {
-        if (SBConfig.PRICE_CURRENCY.get() == SBConfig.PriceCurrency.LOWEST)
+        if (priceCurrency == SBConfig.PriceCurrency.LOWEST)
             return getCurrencies().getFirst();
 
         //specific currency, if it's registered as one
-        if (SBConfig.PRICE_CURRENCY.get() == SBConfig.PriceCurrency.SPECIFIC)
+        if (priceCurrency == SBConfig.PriceCurrency.SPECIFIC)
             for (Currency c : getCurrencies())
-                if (BuiltInRegistries.ITEM.getKey(c.item()).toString().equals(SBConfig.SPECIFIC_CURRENCY.get()))
+                if (c.item() == specificCurrency)
                     return c;
 
         return getHighestCurrency(value);
