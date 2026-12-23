@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.147'
     id 'idea'
 }
 
@@ -50,10 +50,10 @@ dependencies {
     jarJar(implementation("maven.modrinth:tiny-multiblock-lib:lIMP1v5v"))
 
     //wdutils
-    jarJar(implementation("com.wdiscute:wdUtils:3.0-NEOFORGE-26.2"))
+    jarJar(implementation("com.wdiscute:wdUtils:3.8-NEOFORGE-26.2"))
 
     //FTS
-    jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.2"))
+    jarJar(implementation("maven.modrinth:fancytabsections:7.0-NEOFORGE-26.2"))
     //jarJar(implementation("net.mcexpanded:Fancy-Tabs-Neo:6.2-NEOFORGE-26.1.2"))
 
     //JEI
@@ -137,6 +137,14 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+    }
+}
+
+// Wipe the datagen cache before every runData so every file is always rewritten.
+tasks.matching { it.name == 'runData' }.configureEach {
+    def datagenCache = file('src/generated/resources/.cache')
+    doFirst {
+        datagenCache.deleteDir()
     }
 }
 
