@@ -80,21 +80,20 @@ public class SellingBinRenderer implements BlockEntityRenderer<SellingBinBlockEn
         //one copy every 4 items, up to 16
         int copies = Math.min(16, (currency.getCount() + 3) / 4);
 
-        //one row up to 8 copies, two rows after
-        int rows = copies > 8 ? 2 : 1;
-        int perRow = (copies + rows - 1) / rows;
+        //currency positions and rotations
+        RandomSource currencyRandom = RandomSource.create(be.getBlockPos().asLong());
 
         for (int i = 0; i < copies; i++)
         {
-            //evenly spaced along both blocks
-            float along = -0.5f + (i % perRow + 0.5f) * 2f / perRow;
-            float across = rows == 1 ? 0.25f : (i / perRow == 0 ? 0.15f : 0.37f);
-            float yaw = random.nextFloat() * 360;
+            //random spot on the lid, along both blocks
+            float along = 0.5f + (currencyRandom.nextFloat() - 0.5f) * 1.6f;
+            float across = 0.15f + currencyRandom.nextFloat() * 0.17f;
+            float yaw = currencyRandom.nextFloat() * 360;
 
             poseStack.pushPose();
             poseStack.translate(
                     0.5 + side.getStepX() * along + facing.getStepX() * across,
-                    (block ? 1.09 : 1.02) + i * 0.001,
+                    (block ? 1.09 : 1.042) + i * 0.003,
                     0.5 + side.getStepZ() * along + facing.getStepZ() * across);
             poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
             poseStack.mulPose(Axis.XP.rotationDegrees(90));

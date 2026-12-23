@@ -1,5 +1,6 @@
 package com.wdiscute.sellingbin;
 
+import com.wdiscute.utils.ConfigItem;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -12,6 +13,9 @@ public class SBConfig
     private static final ModConfigSpec.Builder BUILDER_CLIENT = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.EnumValue<ShowMode> SHOW_PRICE = BUILDER_CLIENT
+            .comment("How prices show on item tooltips")
+            .translation("selling_bin.configuration.price_tooltip")
+            .push("price_tooltip")
             .comment("When to show the selling bin price of the item hovered")
             .translation("selling_bin.configuration.show_price")
             .defineEnum("show_price", ShowMode.HOLDING_SHIFT);
@@ -31,10 +35,9 @@ public class SBConfig
             .translation("selling_bin.configuration.price_currency")
             .defineEnum("price_currency", PriceCurrency.HIGHEST);
 
-    public static final ModConfigSpec.ConfigValue<String> SPECIFIC_CURRENCY = BUILDER_CLIENT
+    public static final ConfigItem SPECIFIC_CURRENCY = ConfigItem.define(BUILDER_CLIENT
             .comment("Item id of the currency prices are shown in when Price Currency is SPECIFIC, falls back to the highest if it isn't a currency")
-            .translation("selling_bin.configuration.specific_currency")
-            .define("specific_currency", "minecraft:emerald");
+            .translation("selling_bin.configuration.specific_currency"), "specific_currency", "minecraft:emerald");
 
     public static final ModConfigSpec.BooleanValue SHOW_CURRENCY_NAMES = BUILDER_CLIENT
             .comment("Shows the currency name next to its icon and amount")
@@ -42,6 +45,10 @@ public class SBConfig
             .define("show_currency_names", false);
 
     public static final ModConfigSpec.BooleanValue SHOW_PLANNED_SALE = BUILDER_CLIENT
+            .pop()
+            .comment("What selling bins show")
+            .translation("selling_bin.configuration.bin")
+            .push("bin")
             .comment("Shows how much the stored items will sell for when hovering the arrow")
             .translation("selling_bin.configuration.show_planned_sale")
             .define("show_planned_sale", true);
@@ -51,11 +58,14 @@ public class SBConfig
             .translation("selling_bin.configuration.render_items")
             .define("render_items", true);
 
-    static final ModConfigSpec SPEC = BUILDER_CLIENT.build();
+    static final ModConfigSpec SPEC = BUILDER_CLIENT.pop().build();
 
     private static final ModConfigSpec.Builder BUILDER_SERVER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.DoubleValue SELLING_BIN_MULTIPLIER = BUILDER_SERVER
+            .comment("How selling bins sell and store items")
+            .translation("selling_bin.configuration.selling")
+            .push("selling")
             .comment("Adjusts the selling bin sell rates globally")
             .translation("selling_bin.configuration.selling_in_multiplier")
             .defineInRange("selling_bin_multiplier", 1d, 0d, 9999999d);
@@ -70,7 +80,7 @@ public class SBConfig
             .translation("selling_bin.configuration.storage")
             .defineInRange("storage", 1728, 0, Integer.MAX_VALUE);
 
-    static final ModConfigSpec SPEC_SERVER = BUILDER_SERVER.build();
+    static final ModConfigSpec SPEC_SERVER = BUILDER_SERVER.pop().build();
 
     public enum PriceCurrency implements TranslatableEnum
     {

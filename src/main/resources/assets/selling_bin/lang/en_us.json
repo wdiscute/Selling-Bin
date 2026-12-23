@@ -7,6 +7,12 @@
   "advancements.selling_bin.first_sale.title" : "First Sale",
   "advancements.selling_bin.first_sale.description" : "Sell an item in the Selling Bin",
 
+  "selling_bin.configuration.price_tooltip" : "Price Tooltip",
+  "selling_bin.configuration.bin" : "Selling Bin",
+  "selling_bin.configuration.selling" : "Selling",
+  "selling_bin.configuration.preview.no_world" : "Join a world to see the preview",
+  "selling_bin.configuration.preview.no_currencies" : "This world has no currencies",
+  "selling_bin.configuration.preview.hold_shift" : "Hold shift to see the price",
   "selling_bin.configuration.show_price" : "Show Price",
   "selling_bin.configuration.show_stack_price" : "Show Stack Price",
   "selling_bin.configuration.only_stack_price" : "Only Stack Price",

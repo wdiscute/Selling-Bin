@@ -72,10 +72,10 @@ dependencies {
     jarJar(implementation("net.nikdo53:tiny-multiblock-lib-neoforge-1.21.1:${tiny_multiblock_lib_version}"))
 
     //wdutils
-    jarJar(implementation("com.wdiscute:wdUtils:3.0-NEOFORGE-1.21.1"))
+    jarJar(implementation("com.wdiscute:wdUtils:3.8.2-NEOFORGE-1.21.1"))
 
     //fancy tab sections
-    jarJar(implementation("maven.modrinth:fancytabsections:6.2-NEOFORGE-1.21.1"))
+    jarJar(implementation("maven.modrinth:fancytabsections:7.0-NEOFORGE-1.21.1"))
 
     //EMI
     compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
@@ -222,6 +222,14 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+    }
+}
+
+// Wipe the datagen cache before every runData so every file is always rewritten.
+tasks.matching { it.name == 'runData' }.configureEach {
+    def datagenCache = file('src/generated/resources/.cache')
+    doFirst {
+        datagenCache.deleteDir()
     }
 }
 
