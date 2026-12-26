@@ -6,6 +6,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Item;
@@ -57,7 +61,7 @@ public class CurrencyTooltipRenderer implements ClientTooltipComponent
         if (priceCurrency != SBConfig.PriceCurrency.SPLIT)
         {
             Currency tooltipCurrency = Currency.getTooltipCurrency(value, priceCurrency, specificCurrency);
-            parts.add(new Part(new ItemStack(tooltipCurrency.item()), getText(value, tooltipCurrency, names)));
+            parts.add(new Part(getStack(tooltipCurrency.item()), getText(value, tooltipCurrency, names)));
             return parts;
         }
 
@@ -69,23 +73,35 @@ public class CurrencyTooltipRenderer implements ClientTooltipComponent
             if (c.equals(lowest))
             {
                 if (remaining > 0)
-                    parts.add(new Part(new ItemStack(c.item()), getText(remaining, c, names)));
+                    parts.add(new Part(getStack(c.item()), getText(remaining, c, names)));
             }
             else
             {
                 int amount = remaining / c.value();
                 if (amount == 0) continue;
 
-                parts.add(new Part(new ItemStack(c.item()), getText(amount * c.value(), c, names)));
+                parts.add(new Part(getStack(c.item()), getText(amount * c.value(), c, names)));
                 remaining -= amount * c.value();
             }
         }
 
         //worth nothing
         if (parts.isEmpty())
-            parts.add(new Part(new ItemStack(lowest.item()), getText(value, lowest, names)));
+            parts.add(new Part(getStack(lowest.item()), getText(value, lowest, names)));
 
         return parts;
+    }
+
+    //only the model and name before joining a world
+    public static ItemStack getStack(Item item)
+    {
+        if (item.builtInRegistryHolder().areComponentsBound()) return new ItemStack(item);
+
+        DataComponentMap components = DataComponentMap.builder()
+                .set(DataComponents.ITEM_MODEL, BuiltInRegistries.ITEM.getKey(item))
+                .set(DataComponents.ITEM_NAME, Component.translatable(item.getDescriptionId()))
+                .build();
+        return new ItemStack(Holder.direct(item, components));
     }
 
     //currency worth with names for jei and emi, the lowest currency shows 1 of itself

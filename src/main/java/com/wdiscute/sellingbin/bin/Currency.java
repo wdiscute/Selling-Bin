@@ -31,6 +31,10 @@ public record Currency(Item item, int value)
 
     public static List<Currency> getCurrencies()
     {
+        //default currencies before joining a world
+        if (!Items.EMERALD.builtInRegistryHolder().areComponentsBound())
+            return List.of(new Currency(Items.EMERALD, 100), new Currency(Items.EMERALD_BLOCK, 900));
+
         //add all currencies from datamap
         Map<ResourceKey<Item>, Integer> dataMap = BuiltInRegistries.ITEM.getDataMap(SBDataMaps.SELLING_BIN_CURRENCIES);
         List<Currency> currenciesUnfiltered = new ArrayList<>();

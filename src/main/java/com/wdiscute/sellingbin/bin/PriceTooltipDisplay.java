@@ -31,13 +31,6 @@ public class PriceTooltipDisplay extends ConfigDisplay
     {
         Font font = Minecraft.getInstance().font;
 
-        //outside a world
-        if (Minecraft.getInstance().level == null)
-        {
-            hint(guiGraphics, font, "no_world", x + w / 2, y + 27);
-            return;
-        }
-
         //no currencies
         Currency lowest = Currency.getCurrencies().getFirst();
         if (lowest.equals(Currency.EMPTY))
@@ -48,7 +41,8 @@ public class PriceTooltipDisplay extends ConfigDisplay
 
         SBConfig.ShowMode showPrice = screen.getPending(SBConfig.SHOW_PRICE);
         SBConfig.ShowMode showStackPrice = screen.getPending(SBConfig.SHOW_STACK_PRICE);
-        ItemStack stack = SBBlocks.SELLING_BIN.toStack(16);
+        ItemStack stack = CurrencyTooltipRenderer.getStack(SBBlocks.SELLING_BIN.asItem());
+        stack.setCount(16);
 
         //item name
         List<ClientTooltipComponent> lines = new ArrayList<>();
